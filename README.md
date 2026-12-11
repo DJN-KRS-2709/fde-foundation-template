@@ -1,6 +1,6 @@
 # FDE Foundation: starter repo
 
-One private repo for all four Foundation labs and the Final Project. You set it up once, open it in your coding agent, and run every lab directly against the files in it. Nothing to copy into a chat.
+One private repo for all four Foundation labs. Together they build one capstone, your Kestrel Mutual readout. You set it up once, open it in your coding agent, and run every lab directly against the files in it. Nothing to copy into a chat.
 
 ## One-time setup (about 5 minutes)
 
@@ -30,7 +30,6 @@ Prefer to paste the prompt yourself? Each lab file and each Lab Guide has the sa
 | `labs/lab-2-pick-the-problem.md` | Lab 2, Module 2: four ideas, one pod |
 | `labs/lab-3-evals.md` | Lab 3, Module 3: score the first run against the golden set |
 | `labs/lab-4-shadow-readout.md` | Lab 4, Module 4: go or no-go and the six-line readout |
-| `labs/final-project.md` | Your Deployment Brief |
 | `lab-kit/` | The Kestrel Mutual files each lab reads. Read only, do not edit. |
 | `outputs/` | Everything the agent writes for you: `01-pilot-autopsy/`, `02-pick-the-problem/`, `03-evals/`, `04-readout/` |
 

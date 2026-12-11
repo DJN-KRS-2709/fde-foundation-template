@@ -35,10 +35,6 @@ If the learner pastes the run prompt or the self-check prompt from the Lab Guide
 - In the self-check, first copy the draft to `outputs/04-readout/readout-first-pass.html`, then save the corrected version over `readout.html`.
 - The learner presents this file live to be certified, so keep the design plain, readable and fast to step through.
 
-## When the learner says "Let's start the Final Project"
-
-Read `labs/final-project.md` and follow it. Branch name: `final-project-<first name>`.
-
 ## Rules
 
 - Use only the files the lab names. If something is not in them, say "not in the files". Do not use outside knowledge about Kestrel Mutual.
