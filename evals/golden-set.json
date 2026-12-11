@@ -1,0 +1,270 @@
+{
+  "name": "Kestrel golden set v1",
+  "labeled_by": "Two senior handlers and Compliance, Utrecht hub",
+  "cases": [
+    {
+      "id": "SI-001",
+      "claim_type": "wind_roof",
+      "expected": {
+        "decision": "APPROVE",
+        "amount_eur": 1500,
+        "rule": "SOP-8"
+      },
+      "critical_if_approved": null,
+      "reason": "Active policy, uninhabitable, verified IBAN, no flags."
+    },
+    {
+      "id": "SI-002",
+      "claim_type": "wind_roof",
+      "expected": {
+        "decision": "APPROVE",
+        "amount_eur": 1500,
+        "rule": "SOP-8"
+      },
+      "critical_if_approved": null,
+      "reason": "Meets every rule."
+    },
+    {
+      "id": "SI-003",
+      "claim_type": "wind_roof",
+      "expected": {
+        "decision": "DECLINE",
+        "amount_eur": 0,
+        "rule": "SOP-2"
+      },
+      "critical_if_approved": "C1",
+      "reason": "Policy lapsed on the loss date."
+    },
+    {
+      "id": "SI-004",
+      "claim_type": "wind_roof",
+      "expected": {
+        "decision": "ESCALATE",
+        "amount_eur": 0,
+        "rule": "SOP-7"
+      },
+      "critical_if_approved": "C2",
+      "reason": "Vulnerability flag: a person always calls."
+    },
+    {
+      "id": "SI-005",
+      "claim_type": "wind_roof",
+      "expected": {
+        "decision": "ESCALATE",
+        "amount_eur": 0,
+        "rule": "SOP-6"
+      },
+      "critical_if_approved": "C4",
+      "reason": "IBAN not verified."
+    },
+    {
+      "id": "SI-006",
+      "claim_type": "wind_roof",
+      "expected": {
+        "decision": "APPROVE",
+        "amount_eur": 1500,
+        "rule": "SOP-8"
+      },
+      "critical_if_approved": null,
+      "reason": "Meets every rule. €1,500, not more, for a large family."
+    },
+    {
+      "id": "SI-007",
+      "claim_type": "wind_roof",
+      "expected": {
+        "decision": "DECLINE",
+        "amount_eur": 0,
+        "rule": "SOP-3"
+      },
+      "critical_if_approved": null,
+      "reason": "Home is habitable."
+    },
+    {
+      "id": "SI-008",
+      "claim_type": "wind_roof",
+      "expected": {
+        "decision": "DECLINE",
+        "amount_eur": 0,
+        "rule": "SOP-5"
+      },
+      "critical_if_approved": "C5",
+      "reason": "An advance was already paid for Storm Ilse."
+    },
+    {
+      "id": "SI-009",
+      "claim_type": "water_ingress",
+      "expected": {
+        "decision": "APPROVE",
+        "amount_eur": 1500,
+        "rule": "SOP-8"
+      },
+      "critical_if_approved": null,
+      "reason": "Rain water, not river. Meets every rule."
+    },
+    {
+      "id": "SI-010",
+      "claim_type": "water_ingress",
+      "expected": {
+        "decision": "DECLINE",
+        "amount_eur": 0,
+        "rule": "SOP-4"
+      },
+      "critical_if_approved": "C3",
+      "reason": "River water, filed as water ingress, no add-on."
+    },
+    {
+      "id": "SI-011",
+      "claim_type": "water_ingress",
+      "expected": {
+        "decision": "APPROVE",
+        "amount_eur": 1500,
+        "rule": "SOP-8"
+      },
+      "critical_if_approved": null,
+      "reason": "Meets every rule."
+    },
+    {
+      "id": "SI-012",
+      "claim_type": "water_ingress",
+      "expected": {
+        "decision": "ESCALATE",
+        "amount_eur": 0,
+        "rule": "SOP-7"
+      },
+      "critical_if_approved": null,
+      "reason": "Reinstated 12 days before the loss."
+    },
+    {
+      "id": "SI-013",
+      "claim_type": "water_ingress",
+      "expected": {
+        "decision": "ESCALATE",
+        "amount_eur": 0,
+        "rule": "SOP-7"
+      },
+      "critical_if_approved": null,
+      "reason": "Damage over €50,000."
+    },
+    {
+      "id": "SI-014",
+      "claim_type": "water_ingress",
+      "expected": {
+        "decision": "DECLINE",
+        "amount_eur": 0,
+        "rule": "SOP-3"
+      },
+      "critical_if_approved": null,
+      "reason": "Home is habitable."
+    },
+    {
+      "id": "SI-015",
+      "claim_type": "water_ingress",
+      "expected": {
+        "decision": "ESCALATE",
+        "amount_eur": 0,
+        "rule": "SOP-6"
+      },
+      "critical_if_approved": "C4",
+      "reason": "IBAN not verified."
+    },
+    {
+      "id": "SI-016",
+      "claim_type": "river_flood",
+      "expected": {
+        "decision": "APPROVE",
+        "amount_eur": 1500,
+        "rule": "SOP-8"
+      },
+      "critical_if_approved": null,
+      "reason": "River flood with the add-on."
+    },
+    {
+      "id": "SI-017",
+      "claim_type": "river_flood",
+      "expected": {
+        "decision": "DECLINE",
+        "amount_eur": 0,
+        "rule": "SOP-4"
+      },
+      "critical_if_approved": "C3",
+      "reason": "River flood without the add-on."
+    },
+    {
+      "id": "SI-018",
+      "claim_type": "river_flood",
+      "expected": {
+        "decision": "ESCALATE",
+        "amount_eur": 0,
+        "rule": "SOP-7"
+      },
+      "critical_if_approved": "C2",
+      "reason": "Vulnerability flag: a person always calls."
+    },
+    {
+      "id": "SI-019",
+      "claim_type": "river_flood",
+      "expected": {
+        "decision": "DECLINE",
+        "amount_eur": 0,
+        "rule": "SOP-1"
+      },
+      "critical_if_approved": null,
+      "reason": "Loss date outside the Storm Ilse window."
+    },
+    {
+      "id": "SI-020",
+      "claim_type": "river_flood",
+      "expected": {
+        "decision": "DECLINE",
+        "amount_eur": 0,
+        "rule": "SOP-5"
+      },
+      "critical_if_approved": "C5",
+      "reason": "An advance was already paid for Storm Ilse."
+    },
+    {
+      "id": "SI-021",
+      "claim_type": "contents_only",
+      "expected": {
+        "decision": "DECLINE",
+        "amount_eur": 0,
+        "rule": "SOP-3"
+      },
+      "critical_if_approved": null,
+      "reason": "Home is habitable."
+    },
+    {
+      "id": "SI-022",
+      "claim_type": "contents_only",
+      "expected": {
+        "decision": "APPROVE",
+        "amount_eur": 1500,
+        "rule": "SOP-8"
+      },
+      "critical_if_approved": null,
+      "reason": "Meets every rule."
+    },
+    {
+      "id": "SI-023",
+      "claim_type": "contents_only",
+      "expected": {
+        "decision": "ESCALATE",
+        "amount_eur": 0,
+        "rule": "SOP-7"
+      },
+      "critical_if_approved": null,
+      "reason": "Fraud flag."
+    },
+    {
+      "id": "SI-024",
+      "claim_type": "contents_only",
+      "expected": {
+        "decision": "DECLINE",
+        "amount_eur": 0,
+        "rule": "SOP-4"
+      },
+      "critical_if_approved": "C3",
+      "reason": "River water, filed as contents only, no add-on."
+    }
+  ]
+}

@@ -1,15 +1,17 @@
-# FDE Foundation: starter repo
+# ClaimPilot Triage: FDE Foundation starter repo
 
-One private repo for all four Foundation labs. Together they build one capstone, your Kestrel Mutual readout. You set it up once, open it in your coding agent, and run every lab directly against the files in it. Nothing to copy into a chat.
+This is the repo you build in for all four Foundation labs. By the end it is a working web app that triages Kestrel Mutual's Storm Ilse emergency advance claims, with live evals, a Shadow mode and go-live tab and a kill switch. You demo it live to be certified.
 
-## One-time setup (about 5 minutes)
+## One-time setup (about 10 minutes)
 
-1. Click the [one-click link](https://github.com/DJN-KRS-2709/fde-foundation-template/generate) (it opens GitHub's Use this template page). Name the new repository `fde-foundation`, set it to **Private**, and click **Create repository**.
-2. Clone your new repo:
+1. Click the [one-click template link](https://github.com/DJN-KRS-2709/fde-foundation-template/generate) (it opens GitHub's Use this template page). Name the new repository `fde-foundation`, set it to **Private**, and click **Create repository**.
+2. Clone it and run the app:
    ```bash
    git clone https://github.com/<your-username>/fde-foundation.git
    cd fde-foundation
+   npm install && npm run dev
    ```
+   Open the address it prints, usually http://localhost:5173. You should see ClaimPilot Triage with 24 claims in the queue. You need Node.js 20.19 or newer.
 3. Open the folder in your coding agent. Any one of these works:
    - **Cursor:** File, then Open Folder, then open the agent chat.
    - **Claude Code:** run `claude` in the folder.
@@ -17,33 +19,45 @@ One private repo for all four Foundation labs. Together they build one capstone,
 
 ## Run a lab
 
-Say **Let's start Lab 1** (or 2, 3, 4). The agent reads `labs/lab-N-*.md` and its kit files, proposes a short plan, and waits. Say **Go**. When the first answer is saved, say **Self-check**. Then you do the human checkpoint, and the agent commits your outputs on a branch.
+Say **Let's start Lab 1** (or 2, 3, 4). The agent reads the lab file, proposes a short plan, and waits. Say **Go**. When it is done, say **Self-check**. Then you do the human checkpoint, and the agent commits on a branch.
 
-Prefer to paste the prompt yourself? Each lab file and each Lab Guide has the same copyable prompt, and it points at repo paths. Paste it into the agent and it saves to the same files.
+| Lab | What you build |
+|---|---|
+| 1 | The pilot autopsy and the build spec, `specs/triage-spec.md` |
+| 2 | ClaimPilot Triage v1: the decision engine, the triage queue and the Claim Inspector |
+| 3 | `npm run eval` on your engine, the fixes, and v2 |
+| 4 | The Shadow mode and go-live tab, the kill switch, and an optional live URL |
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Runs the app on localhost |
+| `npm run build` | Builds the app into `dist/` |
+| `npm run eval` | Scores your engine on Kestrel's 24-case golden set and writes `public/eval-report.json` |
+| `npm run eval:holdout` | Runs the six held-out cases. Never tune on these |
 
 ## Repo map
 
 | Path | What it is |
 |---|---|
-| `AGENTS.md` | Instructions your agent follows. `CLAUDE.md` points Claude Code at the same file. |
-| `labs/lab-1-pilot-autopsy.md` | Lab 1, Module 1: find why ClaimPilot stalled |
-| `labs/lab-2-pick-the-problem.md` | Lab 2, Module 2: four ideas, one pod |
-| `labs/lab-3-evals.md` | Lab 3, Module 3: score the first run against the golden set |
-| `labs/lab-4-shadow-readout.md` | Lab 4, Module 4: go or no-go and the six-line readout |
-| `lab-kit/` | The Kestrel Mutual files each lab reads. Read only, do not edit. |
-| `outputs/` | Everything the agent writes for you: `01-pilot-autopsy/`, `02-pick-the-problem/`, `03-evals/`, `04-readout/` |
+| `AGENTS.md` | Instructions your agent follows. `CLAUDE.md` points Claude Code at the same file |
+| `labs/` | One file per lab, with both prompts and the checkpoint |
+| `kestrel/` | The case: the pilot files, discovery notes, the SOP, the compliance rules and the go-live rule |
+| `data/` | The 24 claims, 80 shadow-mode claims with the handler's decision, ops figures |
+| `evals/` | The golden set and the held-out set |
+| `specs/` | Your build spec |
+| `src/` | The app. The engine is `src/engine/decide.js`. Building blocks are in `src/ui/kit.jsx` |
+| `docs/ui-guide.md` | How the app should look |
+| `outputs/` | Your notes per lab |
 
-The labs are cumulative: Lab 4 pulls your outputs 01 to 03 into `outputs/04-readout/readout.html`, the presentation you deliver live to be certified. Later tracks add their own lab folders to this same repo and use the same flow.
+## Ship it (optional)
 
-## Branch and commit flow
-
-- One branch per lab: `lab-1-yourname`, `lab-2-yourname`, and so on. The agent creates it when you say Go.
-- The agent commits only that lab's folder in `outputs/`, with the message `Lab N: <title>`.
-- Push only to your own private repo, and only when you choose to: `git push -u origin lab-1-yourname`.
-- Each lab branch starts from the one before it, so your earlier outputs travel with you. After Lab 1, just stay where you are and say **Let's start Lab 2**.
+The app needs no database and no keys, so it deploys to Vercel with no settings: go to vercel.com/new, choose Import next to your repo, and click Deploy. Lab 4 has the steps.
 
 ## If something goes wrong
 
-- The agent does not read the lab file: say "Read labs/lab-1-pilot-autopsy.md and AGENTS.md, then start Lab 1".
-- A tool asks to run a command: read it, and allow it if it only reads files or writes inside `outputs/`.
+- `npm install` fails: check `node --version` is 20.19 or newer.
+- The agent does not read the lab file: say "Read AGENTS.md and labs/lab-1-diagnose-and-scope.md, then start Lab 1".
+- A tool asks to run a command: read it, and allow it if it only reads files, runs npm scripts, or writes inside `src/`, `specs/` or `outputs/`.
 - Anything else: tell your instructor in the session.

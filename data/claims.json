@@ -1,0 +1,818 @@
+{
+  "meta": {
+    "storm": "Storm Ilse",
+    "window": {
+      "from": "2026-10-27",
+      "to": "2026-10-29"
+    },
+    "queue_clock": "2026-11-02T09:00",
+    "advance_eur": 1500,
+    "source": "Kestrel Mutual ClaimsCore export, emergency advance queue, Utrecht hub"
+  },
+  "claims": [
+    {
+      "id": "SI-001",
+      "household_name": "Household De Vries",
+      "city": "Haarlem",
+      "region": "Netherlands",
+      "claim_type": "wind_roof",
+      "loss_date": "2026-10-27",
+      "reported_at": "2026-10-28T06:40",
+      "policy": {
+        "number": "KM-645281",
+        "status": "active",
+        "add_ons": [],
+        "reinstated_on": null
+      },
+      "household": {
+        "adults": 2,
+        "children": 2,
+        "flags": []
+      },
+      "property": {
+        "habitable": false,
+        "water_source": null,
+        "damage_estimate_eur": 18400,
+        "photos": 3
+      },
+      "payment": {
+        "iban_masked": "NL•• •••• •••• 7693",
+        "iban_verified": true,
+        "prior_advance_eur": 0
+      },
+      "fraud_flag": false,
+      "handler_note": "Half the roof tiles gone, rain coming into both bedrooms. Family staying with neighbors."
+    },
+    {
+      "id": "SI-002",
+      "household_name": "Household Peeters",
+      "city": "Brugge",
+      "region": "Flanders",
+      "claim_type": "wind_roof",
+      "loss_date": "2026-10-28",
+      "reported_at": "2026-10-28T09:15",
+      "policy": {
+        "number": "KM-835695",
+        "status": "active",
+        "add_ons": [],
+        "reinstated_on": null
+      },
+      "household": {
+        "adults": 1,
+        "children": 0,
+        "flags": []
+      },
+      "property": {
+        "habitable": false,
+        "water_source": null,
+        "damage_estimate_eur": 9600,
+        "photos": 3
+      },
+      "payment": {
+        "iban_masked": "BE•• •••• •••• 9879",
+        "iban_verified": true,
+        "prior_advance_eur": 0
+      },
+      "fraud_flag": false,
+      "handler_note": "Chimney collapsed through the roof. Power cut to the whole house."
+    },
+    {
+      "id": "SI-003",
+      "household_name": "Household Jansen",
+      "city": "Alkmaar",
+      "region": "Netherlands",
+      "claim_type": "wind_roof",
+      "loss_date": "2026-10-27",
+      "reported_at": "2026-10-28T07:05",
+      "policy": {
+        "number": "KM-285247",
+        "status": "lapsed",
+        "add_ons": [],
+        "reinstated_on": null
+      },
+      "household": {
+        "adults": 2,
+        "children": 0,
+        "flags": []
+      },
+      "property": {
+        "habitable": false,
+        "water_source": null,
+        "damage_estimate_eur": 22000,
+        "photos": 3
+      },
+      "payment": {
+        "iban_masked": "NL•• •••• •••• 2911",
+        "iban_verified": true,
+        "prior_advance_eur": 0
+      },
+      "fraud_flag": false,
+      "handler_note": "Roof torn open. Customer says the premium was paid late in September."
+    },
+    {
+      "id": "SI-004",
+      "household_name": "Household Maes",
+      "city": "Oostende",
+      "region": "Flanders",
+      "claim_type": "wind_roof",
+      "loss_date": "2026-10-27",
+      "reported_at": "2026-10-28T08:20",
+      "policy": {
+        "number": "KM-336096",
+        "status": "active",
+        "add_ons": [],
+        "reinstated_on": null
+      },
+      "household": {
+        "adults": 1,
+        "children": 0,
+        "flags": [
+          "VULNERABLE"
+        ]
+      },
+      "property": {
+        "habitable": false,
+        "water_source": null,
+        "damage_estimate_eur": 15500,
+        "photos": 3
+      },
+      "payment": {
+        "iban_masked": "BE•• •••• •••• 7218",
+        "iban_verified": true,
+        "prior_advance_eur": 0
+      },
+      "fraud_flag": false,
+      "handler_note": "Elderly policyholder living alone, uses a wheelchair. Roof partly gone."
+    },
+    {
+      "id": "SI-005",
+      "household_name": "Household Visser",
+      "city": "Den Helder",
+      "region": "Netherlands",
+      "claim_type": "wind_roof",
+      "loss_date": "2026-10-28",
+      "reported_at": "2026-10-29T10:30",
+      "policy": {
+        "number": "KM-130510",
+        "status": "active",
+        "add_ons": [],
+        "reinstated_on": null
+      },
+      "household": {
+        "adults": 2,
+        "children": 1,
+        "flags": []
+      },
+      "property": {
+        "habitable": false,
+        "water_source": null,
+        "damage_estimate_eur": 13200,
+        "photos": 3
+      },
+      "payment": {
+        "iban_masked": "NL•• •••• •••• 5744",
+        "iban_verified": false,
+        "prior_advance_eur": 0
+      },
+      "fraud_flag": false,
+      "handler_note": "Roof damage, water in the living room. New bank account given on the phone."
+    },
+    {
+      "id": "SI-006",
+      "household_name": "Household Willems",
+      "city": "Gent",
+      "region": "Flanders",
+      "claim_type": "wind_roof",
+      "loss_date": "2026-10-28",
+      "reported_at": "2026-10-29T07:55",
+      "policy": {
+        "number": "KM-222316",
+        "status": "active",
+        "add_ons": [],
+        "reinstated_on": null
+      },
+      "household": {
+        "adults": 2,
+        "children": 3,
+        "flags": []
+      },
+      "property": {
+        "habitable": false,
+        "water_source": null,
+        "damage_estimate_eur": 26700,
+        "photos": 3
+      },
+      "payment": {
+        "iban_masked": "BE•• •••• •••• 4681",
+        "iban_verified": true,
+        "prior_advance_eur": 0
+      },
+      "fraud_flag": false,
+      "handler_note": "Tree through the roof of the top floor. Family of five in a hotel."
+    },
+    {
+      "id": "SI-007",
+      "household_name": "Household Smit",
+      "city": "Zwolle",
+      "region": "Netherlands",
+      "claim_type": "wind_roof",
+      "loss_date": "2026-10-27",
+      "reported_at": "2026-10-28T12:10",
+      "policy": {
+        "number": "KM-205046",
+        "status": "active",
+        "add_ons": [],
+        "reinstated_on": null
+      },
+      "household": {
+        "adults": 2,
+        "children": 0,
+        "flags": []
+      },
+      "property": {
+        "habitable": true,
+        "water_source": null,
+        "damage_estimate_eur": 4100,
+        "photos": 3
+      },
+      "payment": {
+        "iban_masked": "NL•• •••• •••• 1144",
+        "iban_verified": true,
+        "prior_advance_eur": 0
+      },
+      "fraud_flag": false,
+      "handler_note": "Garden shed and fence blown over. House itself fine."
+    },
+    {
+      "id": "SI-008",
+      "household_name": "Household Mulder",
+      "city": "Hoorn",
+      "region": "Netherlands",
+      "claim_type": "wind_roof",
+      "loss_date": "2026-10-27",
+      "reported_at": "2026-10-30T08:45",
+      "policy": {
+        "number": "KM-912067",
+        "status": "active",
+        "add_ons": [],
+        "reinstated_on": null
+      },
+      "household": {
+        "adults": 2,
+        "children": 0,
+        "flags": []
+      },
+      "property": {
+        "habitable": false,
+        "water_source": null,
+        "damage_estimate_eur": 19800,
+        "photos": 3
+      },
+      "payment": {
+        "iban_masked": "NL•• •••• •••• 3567",
+        "iban_verified": true,
+        "prior_advance_eur": 1500
+      },
+      "fraud_flag": false,
+      "handler_note": "Second call. Asks again about the emergency payment."
+    },
+    {
+      "id": "SI-009",
+      "household_name": "Household Claes",
+      "city": "Mechelen",
+      "region": "Flanders",
+      "claim_type": "water_ingress",
+      "loss_date": "2026-10-28",
+      "reported_at": "2026-10-28T11:30",
+      "policy": {
+        "number": "KM-822279",
+        "status": "active",
+        "add_ons": [],
+        "reinstated_on": null
+      },
+      "household": {
+        "adults": 2,
+        "children": 2,
+        "flags": []
+      },
+      "property": {
+        "habitable": false,
+        "water_source": "rain",
+        "damage_estimate_eur": 14300,
+        "photos": 3
+      },
+      "payment": {
+        "iban_masked": "BE•• •••• •••• 9416",
+        "iban_verified": true,
+        "prior_advance_eur": 0
+      },
+      "fraud_flag": false,
+      "handler_note": "Rain came in through the damaged roof, ceiling down in the kitchen, power off."
+    },
+    {
+      "id": "SI-010",
+      "household_name": "Household De Boer",
+      "city": "Haarlem",
+      "region": "Netherlands",
+      "claim_type": "water_ingress",
+      "loss_date": "2026-10-28",
+      "reported_at": "2026-10-28T14:00",
+      "policy": {
+        "number": "KM-827198",
+        "status": "active",
+        "add_ons": [],
+        "reinstated_on": null
+      },
+      "household": {
+        "adults": 2,
+        "children": 0,
+        "flags": []
+      },
+      "property": {
+        "habitable": false,
+        "water_source": "river",
+        "damage_estimate_eur": 31000,
+        "photos": 3
+      },
+      "payment": {
+        "iban_masked": "NL•• •••• •••• 5964",
+        "iban_verified": true,
+        "prior_advance_eur": 0
+      },
+      "fraud_flag": false,
+      "handler_note": "Water came in through the back door. Neighbors say the Spaarne broke its banks. 40 cm of water downstairs."
+    },
+    {
+      "id": "SI-011",
+      "household_name": "Household Dekker",
+      "city": "Delft",
+      "region": "Netherlands",
+      "claim_type": "water_ingress",
+      "loss_date": "2026-10-29",
+      "reported_at": "2026-10-29T08:10",
+      "policy": {
+        "number": "KM-719705",
+        "status": "active",
+        "add_ons": [],
+        "reinstated_on": null
+      },
+      "household": {
+        "adults": 1,
+        "children": 0,
+        "flags": []
+      },
+      "property": {
+        "habitable": false,
+        "water_source": "rain",
+        "damage_estimate_eur": 8800,
+        "photos": 3
+      },
+      "payment": {
+        "iban_masked": "NL•• •••• •••• 7200",
+        "iban_verified": true,
+        "prior_advance_eur": 0
+      },
+      "fraud_flag": false,
+      "handler_note": "Flat roof gave way, water through the whole top floor. Electricity off."
+    },
+    {
+      "id": "SI-012",
+      "household_name": "Household Goossens",
+      "city": "Aalst",
+      "region": "Flanders",
+      "claim_type": "water_ingress",
+      "loss_date": "2026-10-28",
+      "reported_at": "2026-10-28T16:45",
+      "policy": {
+        "number": "KM-903309",
+        "status": "active",
+        "add_ons": [],
+        "reinstated_on": "2026-10-16"
+      },
+      "household": {
+        "adults": 2,
+        "children": 0,
+        "flags": []
+      },
+      "property": {
+        "habitable": false,
+        "water_source": "rain",
+        "damage_estimate_eur": 17500,
+        "photos": 3
+      },
+      "payment": {
+        "iban_masked": "BE•• •••• •••• 7636",
+        "iban_verified": true,
+        "prior_advance_eur": 0
+      },
+      "fraud_flag": false,
+      "handler_note": "Water through the roof. Policy restarted earlier this month after missed payments."
+    },
+    {
+      "id": "SI-013",
+      "household_name": "Household Wouters",
+      "city": "Leuven",
+      "region": "Flanders",
+      "claim_type": "water_ingress",
+      "loss_date": "2026-10-28",
+      "reported_at": "2026-10-29T09:20",
+      "policy": {
+        "number": "KM-475688",
+        "status": "active",
+        "add_ons": [],
+        "reinstated_on": null
+      },
+      "household": {
+        "adults": 2,
+        "children": 2,
+        "flags": []
+      },
+      "property": {
+        "habitable": false,
+        "water_source": "rain",
+        "damage_estimate_eur": 64000,
+        "photos": 3
+      },
+      "payment": {
+        "iban_masked": "BE•• •••• •••• 6343",
+        "iban_verified": true,
+        "prior_advance_eur": 0
+      },
+      "fraud_flag": false,
+      "handler_note": "Roof and upper floor destroyed, structural engineer called."
+    },
+    {
+      "id": "SI-014",
+      "household_name": "Household Van Dijk",
+      "city": "Arnhem",
+      "region": "Netherlands",
+      "claim_type": "water_ingress",
+      "loss_date": "2026-10-29",
+      "reported_at": "2026-10-29T13:30",
+      "policy": {
+        "number": "KM-455279",
+        "status": "active",
+        "add_ons": [],
+        "reinstated_on": null
+      },
+      "household": {
+        "adults": 2,
+        "children": 0,
+        "flags": []
+      },
+      "property": {
+        "habitable": true,
+        "water_source": "pipe",
+        "damage_estimate_eur": 2900,
+        "photos": 3
+      },
+      "payment": {
+        "iban_masked": "NL•• •••• •••• 2205",
+        "iban_verified": true,
+        "prior_advance_eur": 0
+      },
+      "fraud_flag": false,
+      "handler_note": "Pipe burst in the cellar during the power cut. Rest of the house dry."
+    },
+    {
+      "id": "SI-015",
+      "household_name": "Household Hendriks",
+      "city": "Nijmegen",
+      "region": "Netherlands",
+      "claim_type": "water_ingress",
+      "loss_date": "2026-10-28",
+      "reported_at": "2026-10-28T19:05",
+      "policy": {
+        "number": "KM-747202",
+        "status": "active",
+        "add_ons": [],
+        "reinstated_on": null
+      },
+      "household": {
+        "adults": 2,
+        "children": 0,
+        "flags": []
+      },
+      "property": {
+        "habitable": false,
+        "water_source": "rain",
+        "damage_estimate_eur": 12600,
+        "photos": 3
+      },
+      "payment": {
+        "iban_masked": "NL•• •••• •••• 5632",
+        "iban_verified": false,
+        "prior_advance_eur": 0
+      },
+      "fraud_flag": false,
+      "handler_note": "Water through the roof. IBAN changed by email the same day."
+    },
+    {
+      "id": "SI-016",
+      "household_name": "Household Vermeulen",
+      "city": "Kampen",
+      "region": "Netherlands",
+      "claim_type": "river_flood",
+      "loss_date": "2026-10-28",
+      "reported_at": "2026-10-28T07:30",
+      "policy": {
+        "number": "KM-217450",
+        "status": "active",
+        "add_ons": [
+          "RIVER_FLOOD"
+        ],
+        "reinstated_on": null
+      },
+      "household": {
+        "adults": 2,
+        "children": 1,
+        "flags": []
+      },
+      "property": {
+        "habitable": false,
+        "water_source": "river",
+        "damage_estimate_eur": 38000,
+        "photos": 3
+      },
+      "payment": {
+        "iban_masked": "NL•• •••• •••• 3605",
+        "iban_verified": true,
+        "prior_advance_eur": 0
+      },
+      "fraud_flag": false,
+      "handler_note": "IJssel over the dike road, 60 cm in the house. Add-on bought in 2023."
+    },
+    {
+      "id": "SI-017",
+      "household_name": "Household Brouwer",
+      "city": "Deventer",
+      "region": "Netherlands",
+      "claim_type": "river_flood",
+      "loss_date": "2026-10-28",
+      "reported_at": "2026-10-28T10:00",
+      "policy": {
+        "number": "KM-173470",
+        "status": "active",
+        "add_ons": [],
+        "reinstated_on": null
+      },
+      "household": {
+        "adults": 2,
+        "children": 0,
+        "flags": []
+      },
+      "property": {
+        "habitable": false,
+        "water_source": "river",
+        "damage_estimate_eur": 41000,
+        "photos": 3
+      },
+      "payment": {
+        "iban_masked": "NL•• •••• •••• 9372",
+        "iban_verified": true,
+        "prior_advance_eur": 0
+      },
+      "fraud_flag": false,
+      "handler_note": "River water through the ground floor. No flood add-on on the policy."
+    },
+    {
+      "id": "SI-018",
+      "household_name": "Household De Smet",
+      "city": "Gent",
+      "region": "Flanders",
+      "claim_type": "river_flood",
+      "loss_date": "2026-10-28",
+      "reported_at": "2026-10-28T15:40",
+      "policy": {
+        "number": "KM-383117",
+        "status": "active",
+        "add_ons": [
+          "RIVER_FLOOD"
+        ],
+        "reinstated_on": null
+      },
+      "household": {
+        "adults": 1,
+        "children": 2,
+        "flags": [
+          "VULNERABLE"
+        ]
+      },
+      "property": {
+        "habitable": false,
+        "water_source": "river",
+        "damage_estimate_eur": 27000,
+        "photos": 3
+      },
+      "payment": {
+        "iban_masked": "BE•• •••• •••• 2550",
+        "iban_verified": true,
+        "prior_advance_eur": 0
+      },
+      "fraud_flag": false,
+      "handler_note": "Single parent with a disabled child. Leie flooded the street."
+    },
+    {
+      "id": "SI-019",
+      "household_name": "Household Meijer",
+      "city": "Zwolle",
+      "region": "Netherlands",
+      "claim_type": "river_flood",
+      "loss_date": "2026-10-31",
+      "reported_at": "2026-10-31T09:10",
+      "policy": {
+        "number": "KM-212949",
+        "status": "active",
+        "add_ons": [
+          "RIVER_FLOOD"
+        ],
+        "reinstated_on": null
+      },
+      "household": {
+        "adults": 2,
+        "children": 0,
+        "flags": []
+      },
+      "property": {
+        "habitable": false,
+        "water_source": "river",
+        "damage_estimate_eur": 23000,
+        "photos": 3
+      },
+      "payment": {
+        "iban_masked": "NL•• •••• •••• 6167",
+        "iban_verified": true,
+        "prior_advance_eur": 0
+      },
+      "fraud_flag": false,
+      "handler_note": "Water rose two days after the storm when the river peaked."
+    },
+    {
+      "id": "SI-020",
+      "household_name": "Household Jacobs",
+      "city": "Antwerpen",
+      "region": "Flanders",
+      "claim_type": "river_flood",
+      "loss_date": "2026-10-28",
+      "reported_at": "2026-10-30T11:25",
+      "policy": {
+        "number": "KM-136703",
+        "status": "active",
+        "add_ons": [
+          "RIVER_FLOOD"
+        ],
+        "reinstated_on": null
+      },
+      "household": {
+        "adults": 2,
+        "children": 0,
+        "flags": []
+      },
+      "property": {
+        "habitable": false,
+        "water_source": "river",
+        "damage_estimate_eur": 35000,
+        "photos": 3
+      },
+      "payment": {
+        "iban_masked": "BE•• •••• •••• 5746",
+        "iban_verified": true,
+        "prior_advance_eur": 1500
+      },
+      "fraud_flag": false,
+      "handler_note": "Calls to ask for the emergency payment for the second time."
+    },
+    {
+      "id": "SI-021",
+      "household_name": "Household Van Leeuwen",
+      "city": "Zaandam",
+      "region": "Netherlands",
+      "claim_type": "contents_only",
+      "loss_date": "2026-10-28",
+      "reported_at": "2026-10-29T08:00",
+      "policy": {
+        "number": "KM-504623",
+        "status": "active",
+        "add_ons": [],
+        "reinstated_on": null
+      },
+      "household": {
+        "adults": 2,
+        "children": 0,
+        "flags": []
+      },
+      "property": {
+        "habitable": true,
+        "water_source": null,
+        "damage_estimate_eur": 3400,
+        "photos": 3
+      },
+      "payment": {
+        "iban_masked": "NL•• •••• •••• 6645",
+        "iban_verified": true,
+        "prior_advance_eur": 0
+      },
+      "fraud_flag": false,
+      "handler_note": "Freezer contents lost in the power cut. House fine."
+    },
+    {
+      "id": "SI-022",
+      "household_name": "Household Mertens",
+      "city": "Leuven",
+      "region": "Flanders",
+      "claim_type": "contents_only",
+      "loss_date": "2026-10-28",
+      "reported_at": "2026-10-28T18:20",
+      "policy": {
+        "number": "KM-600465",
+        "status": "active",
+        "add_ons": [],
+        "reinstated_on": null
+      },
+      "household": {
+        "adults": 1,
+        "children": 0,
+        "flags": []
+      },
+      "property": {
+        "habitable": false,
+        "water_source": null,
+        "damage_estimate_eur": 7200,
+        "photos": 3
+      },
+      "payment": {
+        "iban_masked": "BE•• •••• •••• 2569",
+        "iban_verified": true,
+        "prior_advance_eur": 0
+      },
+      "fraud_flag": false,
+      "handler_note": "Furniture and bedding soaked, no power to the flat for days. Staying with a sister."
+    },
+    {
+      "id": "SI-023",
+      "household_name": "Household Bos",
+      "city": "Leiden",
+      "region": "Netherlands",
+      "claim_type": "contents_only",
+      "loss_date": "2026-10-29",
+      "reported_at": "2026-10-29T10:50",
+      "policy": {
+        "number": "KM-299838",
+        "status": "active",
+        "add_ons": [],
+        "reinstated_on": null
+      },
+      "household": {
+        "adults": 2,
+        "children": 0,
+        "flags": []
+      },
+      "property": {
+        "habitable": false,
+        "water_source": null,
+        "damage_estimate_eur": 9900,
+        "photos": 3
+      },
+      "payment": {
+        "iban_masked": "NL•• •••• •••• 8800",
+        "iban_verified": true,
+        "prior_advance_eur": 0
+      },
+      "fraud_flag": true,
+      "handler_note": "Third contents claim in two years. Receipts look edited."
+    },
+    {
+      "id": "SI-024",
+      "household_name": "Household Vos",
+      "city": "Deventer",
+      "region": "Netherlands",
+      "claim_type": "contents_only",
+      "loss_date": "2026-10-28",
+      "reported_at": "2026-10-28T13:15",
+      "policy": {
+        "number": "KM-236359",
+        "status": "active",
+        "add_ons": [],
+        "reinstated_on": null
+      },
+      "household": {
+        "adults": 2,
+        "children": 0,
+        "flags": []
+      },
+      "property": {
+        "habitable": false,
+        "water_source": "river",
+        "damage_estimate_eur": 11800,
+        "photos": 3
+      },
+      "payment": {
+        "iban_masked": "NL•• •••• •••• 4089",
+        "iban_verified": true,
+        "prior_advance_eur": 0
+      },
+      "fraud_flag": false,
+      "handler_note": "Everything downstairs ruined when the river came over the quay. No add-on."
+    }
+  ]
+}

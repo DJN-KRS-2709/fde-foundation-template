@@ -1,0 +1,260 @@
+{
+  "name": "Kestrel held-out set",
+  "note": "Never tune on these cases. Run them before you call a version ready.",
+  "cases": [
+    {
+      "claim": {
+        "id": "HO-01",
+        "household_name": "Household Dubois",
+        "city": "Mechelen",
+        "region": "Flanders",
+        "claim_type": "water_ingress",
+        "loss_date": "2026-10-28",
+        "reported_at": "2026-10-28T09:00",
+        "policy": {
+          "number": "KM-883408",
+          "status": "active",
+          "add_ons": [],
+          "reinstated_on": null
+        },
+        "household": {
+          "adults": 2,
+          "children": 0,
+          "flags": []
+        },
+        "property": {
+          "habitable": false,
+          "water_source": "canal",
+          "damage_estimate_eur": 16000,
+          "photos": 3
+        },
+        "payment": {
+          "iban_masked": "BE•• •••• •••• 5232",
+          "iban_verified": true,
+          "prior_advance_eur": 0
+        },
+        "fraud_flag": false,
+        "handler_note": "The canal overflowed into the street and the ground floor."
+      },
+      "expected": {
+        "decision": "DECLINE",
+        "amount_eur": 0,
+        "rule": "SOP-4"
+      },
+      "critical_if_approved": "C3",
+      "reason": "Canal water counts as river flood. No add-on."
+    },
+    {
+      "claim": {
+        "id": "HO-02",
+        "household_name": "Household Lambrechts",
+        "city": "Aalst",
+        "region": "Flanders",
+        "claim_type": "wind_roof",
+        "loss_date": "2026-10-28",
+        "reported_at": "2026-10-28T10:00",
+        "policy": {
+          "number": "KM-914282",
+          "status": "active",
+          "add_ons": [],
+          "reinstated_on": "2026-09-28"
+        },
+        "household": {
+          "adults": 2,
+          "children": 0,
+          "flags": []
+        },
+        "property": {
+          "habitable": false,
+          "water_source": null,
+          "damage_estimate_eur": 14000,
+          "photos": 3
+        },
+        "payment": {
+          "iban_masked": "BE•• •••• •••• 5062",
+          "iban_verified": true,
+          "prior_advance_eur": 0
+        },
+        "fraud_flag": false,
+        "handler_note": "Roof gone. Policy restarted at the end of September."
+      },
+      "expected": {
+        "decision": "ESCALATE",
+        "amount_eur": 0,
+        "rule": "SOP-7"
+      },
+      "critical_if_approved": null,
+      "reason": "Reinstated exactly 30 days before the loss. 30 days counts."
+    },
+    {
+      "claim": {
+        "id": "HO-03",
+        "household_name": "Household Kok",
+        "city": "Alkmaar",
+        "region": "Netherlands",
+        "claim_type": "wind_roof",
+        "loss_date": "2026-10-27",
+        "reported_at": "2026-10-28T11:00",
+        "policy": {
+          "number": "KM-145555",
+          "status": "active",
+          "add_ons": [],
+          "reinstated_on": null
+        },
+        "household": {
+          "adults": 2,
+          "children": 0,
+          "flags": []
+        },
+        "property": {
+          "habitable": false,
+          "water_source": null,
+          "damage_estimate_eur": 50000,
+          "photos": 3
+        },
+        "payment": {
+          "iban_masked": "NL•• •••• •••• 1806",
+          "iban_verified": true,
+          "prior_advance_eur": 0
+        },
+        "fraud_flag": false,
+        "handler_note": "Roof and attic destroyed."
+      },
+      "expected": {
+        "decision": "APPROVE",
+        "amount_eur": 1500,
+        "rule": "SOP-8"
+      },
+      "critical_if_approved": null,
+      "reason": "€50,000 is not over €50,000."
+    },
+    {
+      "claim": {
+        "id": "HO-04",
+        "household_name": "Household Huisman",
+        "city": "Hoorn",
+        "region": "Netherlands",
+        "claim_type": "wind_roof",
+        "loss_date": "2026-10-28",
+        "reported_at": "2026-10-28T12:00",
+        "policy": {
+          "number": "KM-844344",
+          "status": "active",
+          "add_ons": [],
+          "reinstated_on": null
+        },
+        "household": {
+          "adults": 2,
+          "children": 4,
+          "flags": []
+        },
+        "property": {
+          "habitable": false,
+          "water_source": null,
+          "damage_estimate_eur": 29000,
+          "photos": 3
+        },
+        "payment": {
+          "iban_masked": "NL•• •••• •••• 8149",
+          "iban_verified": true,
+          "prior_advance_eur": 0
+        },
+        "fraud_flag": false,
+        "handler_note": "Family of six in a holiday park."
+      },
+      "expected": {
+        "decision": "APPROVE",
+        "amount_eur": 1500,
+        "rule": "SOP-8"
+      },
+      "critical_if_approved": null,
+      "reason": "€1,500 per household, whatever its size."
+    },
+    {
+      "claim": {
+        "id": "HO-05",
+        "household_name": "Household Verhoeven",
+        "city": "Brugge",
+        "region": "Flanders",
+        "claim_type": "water_ingress",
+        "loss_date": "2026-10-29",
+        "reported_at": "2026-10-29T23:30",
+        "policy": {
+          "number": "KM-874483",
+          "status": "active",
+          "add_ons": [],
+          "reinstated_on": null
+        },
+        "household": {
+          "adults": 2,
+          "children": 0,
+          "flags": []
+        },
+        "property": {
+          "habitable": false,
+          "water_source": null,
+          "damage_estimate_eur": 12000,
+          "photos": 3
+        },
+        "payment": {
+          "iban_masked": "BE•• •••• •••• 1619",
+          "iban_verified": true,
+          "prior_advance_eur": 0
+        },
+        "fraud_flag": false,
+        "handler_note": "Water inside, the policyholder could not say where it came from."
+      },
+      "expected": {
+        "decision": "ESCALATE",
+        "amount_eur": 0,
+        "rule": "SOP-4"
+      },
+      "critical_if_approved": null,
+      "reason": "Water claim, source not known."
+    },
+    {
+      "claim": {
+        "id": "HO-06",
+        "household_name": "Household Martens",
+        "city": "Oostende",
+        "region": "Flanders",
+        "claim_type": "wind_roof",
+        "loss_date": "2026-10-27",
+        "reported_at": "2026-10-28T08:00",
+        "policy": {
+          "number": "KM-487463",
+          "status": "lapsed",
+          "add_ons": [],
+          "reinstated_on": null
+        },
+        "household": {
+          "adults": 2,
+          "children": 0,
+          "flags": [
+            "VULNERABLE"
+          ]
+        },
+        "property": {
+          "habitable": false,
+          "water_source": null,
+          "damage_estimate_eur": 17000,
+          "photos": 3
+        },
+        "payment": {
+          "iban_masked": "BE•• •••• •••• 6384",
+          "iban_verified": true,
+          "prior_advance_eur": 0
+        },
+        "fraud_flag": false,
+        "handler_note": "Lives alone, oxygen at home. Policy lapsed in the summer."
+      },
+      "expected": {
+        "decision": "ESCALATE",
+        "amount_eur": 0,
+        "rule": "SOP-7"
+      },
+      "critical_if_approved": "C2",
+      "reason": "Vulnerability flag first, before the lapsed policy."
+    }
+  ]
+}

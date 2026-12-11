@@ -1,0 +1,23 @@
+{
+  "name": "claimpilot-triage",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "ClaimPilot Triage: emergency advance triage for Kestrel Mutual, built in the FDE Foundation labs",
+  "engines": { "node": ">=20.19" },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "eval": "node scripts/eval.mjs",
+    "eval:holdout": "node scripts/eval.mjs --holdout"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "vite": "^8.4.2"
+  }
+}

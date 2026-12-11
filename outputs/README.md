@@ -1,14 +1,12 @@
 # Outputs
 
-Everything the agent writes for you lands here, one numbered folder per lab. Each folder is committed on that lab's branch. The labs are cumulative: Lab 2 reads folder 01, Lab 3 reads 02, and Lab 4 reads 01 to 03.
+Your notes for each lab live here, one numbered folder per lab. The product itself lives in `src/` and `specs/`. Each lab is committed on its own branch, and each branch starts from the one before, so your product grows lab by lab.
 
 | Folder | Files |
 |---|---|
-| `01-pilot-autopsy/` | `first-pass.md`, `self-checked.md`, `my-call.md` |
-| `02-pick-the-problem/` | `first-pass.md`, `self-checked.md`, `my-call.md` |
-| `03-evals/` | `first-pass.md`, `self-checked.md`, `my-call.md` |
-| `04-readout/` | `first-pass.md`, `readout.html`, `readout-first-pass.html`, `self-checked.md`, `my-call.md` |
+| `01-diagnose/` | `autopsy.md`, `self-check.md`, `my-call.md` (the spec itself is `specs/triage-spec.md`) |
+| `02-build/` | `self-check.md`, `my-call.md` (the app is in `src/`) |
+| `03-evals/` | `v1-eval.txt`, `v2-eval.txt`, `holdout-eval.txt`, `self-check.md`, `my-call.md` |
+| `04-ship/` | `self-check.md`, `my-call.md` (your go or no-go, and your URL if you shipped) |
 
-`first-pass.md` is never edited after the agent saves it, so you can compare it with `self-checked.md` in the debrief. `my-call.md` is yours: the agent creates the headings, you write the answers.
-
-`04-readout/readout.html` is your Final Certification Presentation. Open it in a browser and use the arrow keys. Every number has its source file printed under it. You present it live to be certified.
+`my-call.md` is yours: the agent creates the headings, you write the answers.
