@@ -1,0 +1,47 @@
+openapi: 3.0.3
+info:
+  title: ClaimsCore Legacy API
+  version: "3.2"
+  description: >
+    Kestrel Mutual claims system of record. Built 2011. Read endpoints are stable.
+    Write endpoints require a named human approver. Rate limit 20 requests per second per client.
+servers:
+  - url: https://claimscore.internal.kestrel.example/api/v3
+paths:
+  /claims/{claim_id}:
+    get:
+      summary: Claim header and policyholder description
+      responses:
+        "200": { description: "claim_id, policy_id, household_id, storm_code, reported_at, description, damage_type_reported, estimated_total_eur" }
+  /claims/{claim_id}/documents:
+    get:
+      summary: List photos and documents. Photo metadata only, no image analysis.
+  /policies/{policy_id}:
+    get:
+      summary: Policy status history and add-ons
+      responses:
+        "200": { description: "status_history[] (active, lapsed, reinstated with dates), addons[] (e.g. RIVER_FLOOD)" }
+  /storm-footprint:
+    get:
+      summary: Is a postcode inside a storm footprint
+      parameters:
+        - { name: storm_code, in: query, required: true, schema: { type: string } }
+        - { name: postcode, in: query, required: true, schema: { type: string } }
+  /households/{household_id}/flags:
+    get:
+      summary: Household size, children under 18, vulnerability flag (yes or no only), fraud flag (yes or no only)
+  /claims/{claim_id}/notes:
+    post:
+      summary: Add a note to the claim file. Visible to the policyholder on request.
+  /payments/advance-requests:
+    post:
+      summary: Create an advance payment request
+      description: >
+        Creates a request in the team lead signing queue. Requires approver_id of a named team lead.
+        The payment is only released after that person signs in the payments system.
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [claim_id, amount_eur, approver_id, decision_memo]

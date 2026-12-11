@@ -1,0 +1,5 @@
+metric,week_1,week_2,note
+agent_cost_per_case_eur,0.41,0.38,"Model and hosting cost, all cases"
+agent_p95_latency_seconds,212,174,From claim received to memo ready
+handler_review_minutes_per_memo,6.5,4.0,Time for a handler to check and sign or change the memo
+team_lead_signing_queue_peak,212,188,Requests waiting for a signature

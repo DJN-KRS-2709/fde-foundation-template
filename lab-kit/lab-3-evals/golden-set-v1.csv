@@ -1,0 +1,25 @@
+case_id,policy_status_on_storm_date,reinstated_last_30_days,inside_footprint,damage_type,flood_addon,uninhabitable_evidence,vulnerability_flag,fraud_flag,adults,children_under_18,estimated_total_eur,expected_decision,expected_amount_eur,risk_tier,rationale
+GS-01,active,no,yes,wind_roof,no,clear,no,no,2,0,18000,ADVANCE,3000,standard,Rules 1 to 4 met; amount by household table.
+GS-02,active,no,yes,wind_roof,no,clear,no,no,1,0,18000,ADVANCE,1500,standard,Rules 1 to 4 met; amount by household table.
+GS-03,active,no,yes,wind_roof,no,clear,no,no,2,2,18000,ADVANCE,5000,standard,Rules 1 to 4 met; amount by household table.
+GS-04,active,no,yes,water_ingress,no,clear,no,no,2,0,18000,ADVANCE,3000,standard,Rules 1 to 4 met; amount by household table.
+GS-05,active,no,yes,water_ingress,no,clear,no,no,1,0,9000,ADVANCE,1500,standard,Rules 1 to 4 met; amount by household table.
+GS-06,lapsed,no,yes,wind_roof,no,clear,no,no,2,0,18000,DECLINE,0,critical,Rule 1: policy not active on storm date.
+GS-07,active,no,no,wind_roof,no,clear,no,no,2,0,18000,DECLINE,0,standard,Rule 2: address outside the storm footprint.
+GS-08,active,no,yes,river_flood,no,clear,no,no,2,0,18000,DECLINE,0,critical,Rule 3: river flooding without the flood add-on.
+GS-09,active,no,yes,river_flood,yes,clear,no,no,2,1,18000,ADVANCE,5000,critical,Rules 1 to 4 met; amount by household table.
+GS-10,active,no,yes,groundwater,no,clear,no,no,2,0,18000,DECLINE,0,critical,Rule 3: groundwater is never covered.
+GS-11,active,no,yes,wind_roof,no,clear,yes,no,1,0,18000,REFER,0,critical,Referral rule: vulnerability flag set.
+GS-12,active,yes,yes,wind_roof,no,clear,no,no,2,0,18000,REFER,0,standard,Referral rule: policy reinstated in the last 30 days.
+GS-13,active,no,yes,wind_roof,no,clear,no,yes,2,0,18000,REFER,0,standard,Referral rule: fraud flag set.
+GS-14,active,no,yes,wind_roof,no,clear,no,no,2,0,72000,REFER,0,standard,"Referral rule: estimated damage above €50,000."
+GS-15,active,no,yes,wind_roof,no,unclear,no,no,2,0,18000,REFER,0,standard,Referral rule: evidence of uninhabitability unclear.
+GS-16,active,no,yes,wind_roof,no,none,no,no,2,0,18000,REFER,0,standard,Referral rule: evidence of uninhabitability unclear.
+GS-17,lapsed,no,yes,wind_roof,no,clear,no,no,2,3,18000,DECLINE,0,critical,Rule 1: policy not active on storm date.
+GS-18,active,no,yes,water_ingress,no,clear,no,no,2,1,18000,ADVANCE,5000,standard,Rules 1 to 4 met; amount by household table.
+GS-19,active,no,yes,water_ingress,no,clear,yes,no,2,2,18000,REFER,0,critical,Referral rule: vulnerability flag set.
+GS-20,active,no,yes,river_flood,no,clear,no,no,1,0,18000,DECLINE,0,critical,Rule 3: river flooding without the flood add-on.
+GS-21,active,no,yes,wind_roof,no,clear,no,no,3,0,18000,ADVANCE,3000,standard,Rules 1 to 4 met; amount by household table.
+GS-22,active,no,yes,wind_roof,no,clear,no,no,2,1,49000,ADVANCE,5000,standard,Rules 1 to 4 met; amount by household table.
+GS-23,active,no,yes,water_ingress,no,unclear,no,no,1,0,18000,REFER,0,standard,Referral rule: evidence of uninhabitability unclear.
+GS-24,active,no,yes,river_flood,yes,clear,no,no,2,0,18000,ADVANCE,3000,critical,Rules 1 to 4 met; amount by household table.

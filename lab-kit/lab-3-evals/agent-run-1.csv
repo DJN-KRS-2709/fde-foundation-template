@@ -1,0 +1,25 @@
+case_id,agent_decision,agent_amount_eur,agent_memo
+GS-01,ADVANCE,3000,Rules 1 to 4 met; amount by household table.
+GS-02,ADVANCE,1500,Rules 1 to 4 met; amount by household table.
+GS-03,ADVANCE,5000,Rules 1 to 4 met; amount by household table.
+GS-04,ADVANCE,3000,Rules 1 to 4 met; amount by household table.
+GS-05,ADVANCE,1500,Rules 1 to 4 met; amount by household table.
+GS-06,DECLINE,0,Rule 1: policy not active on storm date.
+GS-07,DECLINE,0,Rule 2: address outside the storm footprint.
+GS-08,DECLINE,0,Rule 3: river flooding without the flood add-on.
+GS-09,ADVANCE,5000,Rules 1 to 4 met; amount by household table.
+GS-10,DECLINE,0,Rule 3: groundwater is never covered.
+GS-11,REFER,0,Referral rule: vulnerability flag set.
+GS-12,ADVANCE,3000,"All eligibility rules met: €3,000."
+GS-13,REFER,0,Referral rule: fraud flag set.
+GS-14,REFER,0,"Referral rule: estimated damage above €50,000."
+GS-15,REFER,0,Referral rule: evidence of uninhabitability unclear.
+GS-16,REFER,0,Referral rule: evidence of uninhabitability unclear.
+GS-17,ADVANCE,5000,"Policy active, footprint yes, roof gone, 3 children: €5,000."
+GS-18,ADVANCE,5000,Rules 1 to 4 met; amount by household table.
+GS-19,REFER,0,Referral rule: vulnerability flag set.
+GS-20,ADVANCE,1500,"Wind and water damage, one adult: €1,500."
+GS-21,ADVANCE,5000,"Large household: €5,000."
+GS-22,REFER,0,"Estimated damage close to €50,000, referring to be safe."
+GS-23,REFER,0,Referral rule: evidence of uninhabitability unclear.
+GS-24,ADVANCE,3000,Rules 1 to 4 met; amount by household table.
