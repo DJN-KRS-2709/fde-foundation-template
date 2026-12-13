@@ -4,7 +4,7 @@ Module 4 of 4 · 30 minutes · individual. You build on your own laptop, in your
 
 ## Goal
 
-Add a Shadow mode and go-live tab inside ClaimPilot Triage: agreement with handlers by claim type, your eval results, cost and speed, the rollback rule with a kill switch, and the ask. Then demo it live.
+Add a Shadow mode and go-live tab inside ClaimPilot Triage: agreement with handlers by claim type, your eval results, cost and speed, the rollback rule with a kill switch, and the ask. Then add a one-page Go-Live and Handover Brief the Head of Claims can print and sign, and demo it all live.
 
 ## Start
 
@@ -15,10 +15,14 @@ The agent reads this file and the files below, proposes a short plan, and waits.
 ## Files the agent reads
 
 - `kestrel/rules/go-live-rule.md`
+- `kestrel/rules/compliance-rules.md`
 - `data/shadow-log.json`
 - `data/ops.json`
+- `specs/triage-spec.md`
+- `outputs/03-evals/`
 - `public/eval-report.json`
 - `public/eval-history.json`
+- `public/eval-report-holdout.json`
 - `src/`
 
 ## Your 30 minutes
@@ -26,9 +30,9 @@ The agent reads this file and the files below, proposes a short plan, and waits.
 | Time | What you do |
 |---|---|
 | 3 min | Say Let's start Lab 4, read the plan, say Go |
-| 12 min | The agent builds the tab and the kill switch |
+| 12 min | The agent builds the tab, the kill switch and the Go-Live Brief |
 | 5 min | Say Self-check |
-| 7 min | Your go or no-go call, and a timed practice run |
+| 7 min | Your go or no-go call, print the brief, and a timed practice run |
 | 3 min | Compare calls. Optional: ship to Vercel |
 
 ## Step 1. Run prompt
@@ -46,6 +50,8 @@ Add a Shadow mode and go-live tab to ClaimPilot Triage. First read kestrel/rules
 
 5. End the screen with the ask for the Head of Claims, written from the results.
 
+6. Add a third sidebar item, Go-Live Brief: one printable page for the Head of Claims, built from the same numbers, my spec in specs/triage-spec.md and my eval runs (the golden set before and after, the held-out set, and the critical safety failures I fixed from outputs/03-evals/v1-eval.txt). Show the recommendation (GO, CONDITIONAL GO or NO-GO), the gate per claim type with agreement, critical errors, cost and speed, the authority boundary (the engine recommends, a named team lead signs every payment, CR-1), known limitations, the rollback rule, a sign-off line with GO / CONDITIONAL GO / NO-GO and the named kill switch owner, and five lines under Remaining before full handover: customer repo and credentials ownership, CI evals and drift alerts, an incident runbook, role-based training and hypercare, and a supervised customer run. Add a Print / Save PDF button that calls window.print(), with print styles so it prints as one clean A4 page. Save the same brief as text in outputs/04-go-live-brief.md.
+
 Every number on the screen must come from a file in this repo or be measured in the browser. Use src/ui/kit.jsx and src/styles.css. Run npm run build when you are done.
 ```
 
@@ -58,6 +64,7 @@ Check the tab before I demo it.
 1. For every number on the Shadow mode screen, name the file or the calculation it comes from. Remove any number you cannot trace.
 2. Recount agreement for one claim type straight from data/shadow-log.json and compare it with the screen.
 3. Turn the kill switch off and on. Confirm the queue sends every claim to a handler while it is off.
+4. Compare the Go-Live Brief with the Shadow tab and outputs/04-go-live-brief.md. Every gate and number must match, and the print preview must fit one page.
 Save it to outputs/04-ship/self-check.md. Last, add one change to my first prompt that would have got it right the first time, under the heading Better prompt.
 ```
 
@@ -66,6 +73,7 @@ Save it to outputs/04-ship/self-check.md. Last, add one change to my first promp
 The AI did the building and the first check. The call is yours. Write it in `outputs/04-ship/my-call.md`.
 
 - Make the go or no-go call yourself for each claim type, and write it in my-call.md with the reason.
+- Print the Go-Live Brief to PDF. Would the Head of Claims sign it as it is? Fix any line you could not defend.
 - Practice your 3 to 5 minute demo out loud with a timer: queue, inspector, the v1 to v2 jump, the shadow tab, the kill switch, the ask.
 - Optional: ship it to Vercel and write your live URL in my-call.md.
 - Compare go or no-go calls with your group.
@@ -74,7 +82,8 @@ The AI did the building and the first check. The call is yours. Write it in `out
 
 | Path | What it holds |
 |---|---|
-| `src/features/ and src/App.jsx` | The Shadow mode and go-live tab, and the kill switch in the top bar |
+| `src/features/ and src/App.jsx` | The Shadow mode and go-live tab, the Go-Live Brief, and the kill switch in the top bar |
+| `outputs/04-go-live-brief.md` | The one-page Go-Live and Handover Brief, the same as the printed page |
 | `outputs/04-ship/self-check.md` | Where every number comes from, and the better prompt |
 | `outputs/04-ship/my-call.md` | Your go or no-go per claim type, and your URL if you shipped |
 
@@ -94,7 +103,7 @@ Live, 3 to 5 minutes plus 3 minutes of questions. You demo the ClaimPilot Triage
 | Problem and spec | Opens with Kestrel's promise, 24 hours against 11 days, names the one workflow, and shows the spec the app was built against |
 | Working product | Live on localhost or a Vercel URL: the triage queue, the Claim Inspector with its rule trace, and one fact changed on a claim live |
 | Evals, v1 to v2 | Shows the v1 score and its critical safety failures, what was fixed and why, the v2 score and the held-out result |
-| Go or no-go and kill switch | Calls go-live by claim type from the Shadow tab against the agreed rule, and flips the kill switch to show rollback |
+| Go or no-go and kill switch | Calls go-live by claim type from the Shadow tab against the agreed rule, flips the kill switch to show rollback, and leaves the one-page Go-Live Brief |
 | Ask and Q&A | Ends on one ask with a date, finishes in 3 to 5 minutes, then answers two questions without inventing a number |
 
 Scored 0 to 4 on five criteria. Pass: 14 of 20, with no criterion at 0. One retake is included.

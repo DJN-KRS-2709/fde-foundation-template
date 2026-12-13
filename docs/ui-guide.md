@@ -4,7 +4,7 @@ ClaimPilot Triage is an operations tool for claims handlers and team leads. It s
 
 ## Layout
 
-- **Sidebar** (`Sidebar` in `src/ui/kit.jsx`): one item per screen. Today: Triage queue. Lab 4 adds Shadow and go-live.
+- **Sidebar** (`Sidebar` in `src/ui/kit.jsx`): one item per screen. Today: Triage queue. Lab 4 adds Shadow and go-live, and the Go-Live Brief.
 - **Top bar** (`Topbar`): the screen title, a one-line subtitle, and status pills on the right. The kill switch goes here in Lab 4.
 - **Page** (`<div className="page">`): KPI cards first (`<div className="kpis">` with `Kpi`), then the work area.
 - **Work area** (`<div className="work">`): the queue on the left, the Claim Inspector on the right (`<Panel className="insp">`).
@@ -26,6 +26,7 @@ ClaimPilot Triage is an operations tool for claims handlers and team leads. It s
 - Queue: `.table`, `tr.row`, `tr.row.sel`, `.toolbar`, `.chip` (`.chip.on`), `.input`, `.scroll`
 - Inspector: `.insp-head`, `.decision.APPROVE | .ESCALATE | .DECLINE` with `.big` and `.memo`, `.facts` with `.fact .k` and `.fact .v`, `.note` for the handler's words, `.trace` with `li.pass | .fail | .flag | .skip` and `.ic`, `.whatif`
 - Shadow tab (Lab 4): `.grid-4`, `.grid-2`, `.type-card`, `.verdict.go | .shadow | .human`, `.meter` with `.mark` at 90%, `.criteria` (`li.no` for a miss), `.hist` with `.b` bars, `.stat-row` with `.stat`, `.ask`, `.kill`, `.banner.off`
+- Go-Live Brief (Lab 4): `.brief` with `.brief-head`, `.brief-rec.go | .shadow | .human`, `.brief-ask`, `.brief-table`, `.brief-cols`, `.brief-sign` with `.line`, `.brief-check`, `.brief-foot`. Put the Print / Save PDF button in `.brief-tools`. Anything with `.no-print` is hidden on paper, and the print styles hide the sidebar and top bar so the brief prints as one A4 page.
 
 ## Words on screen
 

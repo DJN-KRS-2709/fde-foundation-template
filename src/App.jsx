@@ -1,6 +1,6 @@
 // ClaimPilot Triage: the starter shell. It already loads Kestrel's claims.
 // Lab 2 builds the decision engine, the triage queue decisions and the Claim Inspector.
-// Lab 4 adds the Shadow mode and go or no-go tab.
+// Lab 4 adds the Shadow mode and go or no-go tab and the Go-Live Brief.
 import { useMemo, useState } from "react";
 import { CLAIMS, META } from "./lib/data.js";
 import { hoursBetween, median, waitLabel } from "./lib/format.js";
@@ -23,6 +23,7 @@ export default function App() {
         items={[
           { id: "queue", label: "Triage queue", icon: "▤", count: rows.length },
           { id: "shadow", label: "Shadow mode", icon: "◐", soon: "Lab 4", disabled: true },
+          { id: "brief", label: "Go-Live Brief", icon: "▧", soon: "Lab 4", disabled: true },
         ]}
         footer={<><b>Utrecht claims hub</b><br />Engine: <span className="mono">{ENGINE_VERSION}</span></>}
       />

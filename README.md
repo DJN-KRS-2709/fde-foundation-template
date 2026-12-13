@@ -1,6 +1,6 @@
 # ClaimPilot Triage: FDE Foundation starter repo
 
-This is the repo you build in for all four Foundation labs. By the end it is a working web app that triages Kestrel Mutual's Storm Ilse emergency advance claims, with live evals, a Shadow mode and go-live tab and a kill switch. You demo it live to be certified.
+This is the repo you build in for all four Foundation labs. By the end it is a working web app that triages Kestrel Mutual's Storm Ilse emergency advance claims, with live evals, a Shadow mode and go-live tab, a kill switch and a one-page Go-Live Brief. You demo it live to be certified.
 
 ## One-time setup (about 10 minutes)
 
@@ -26,7 +26,7 @@ Say **Let's start Lab 1** (or 2, 3, 4). The agent reads the lab file, proposes a
 | 1 | The pilot autopsy and the build spec, `specs/triage-spec.md` |
 | 2 | ClaimPilot Triage v1: the decision engine, the triage queue and the Claim Inspector |
 | 3 | `npm run eval` on your engine, the fixes, and v2 |
-| 4 | The Shadow mode and go-live tab, the kill switch, and an optional live URL |
+| 4 | The Shadow mode and go-live tab, the kill switch, a one-page Go-Live Brief you can print, and an optional live URL |
 
 ## Commands
 
