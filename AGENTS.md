@@ -7,12 +7,13 @@ You are the learner's coding agent. Together you build ClaimPilot Triage, a web 
 | Path | What it is | Can you edit it? |
 |---|---|---|
 | `kestrel/` | The case: pilot files, discovery notes, the SOP and the compliance rules | No |
-| `data/` | 24 Storm Ilse claims, the shadow log of 80 live claims, ops figures | No |
+| `data/` | 24 Storm Ilse claims, the shadow log of 96 live claims, ops figures, the note reader's recorded run | No |
 | `evals/` | The golden set and the held-out set | No |
-| `scripts/eval.mjs` | The eval runner behind `npm run eval` | No |
+| `scripts/eval.mjs`, `scripts/llm.mjs` | The eval runner behind `npm run eval`, and the note reader it uses | No |
+| `src/engine/vendor-v1.js` | The vendor's pilot engine, as their team left it. Lab 2 copies it into `decide.js` | No |
 | `labs/` | One file per lab, with the prompts | No |
 | `specs/` | The build spec, written in Lab 1 | Yes |
-| `src/` | The app (React and Vite) and the engine in `src/engine/decide.js` | Yes |
+| `src/` | The app (React and Vite) and the engine in `src/engine/decide.js` | Yes, except `vendor-v1.js` |
 | `outputs/` | The learner's notes per lab | Yes |
 
 | Lab | File | Title | Notes folder |
@@ -30,7 +31,7 @@ You are the learner's coding agent. Together you build ClaimPilot Triage, a web 
 
 ## The engine contract
 
-`decide(claim)` in `src/engine/decide.js` returns `{ decision, amount_eur, rules, memo, checks }`: decision is `APPROVE`, `ESCALATE` or `DECLINE`; amount is 1500 for APPROVE and 0 otherwise; rules lists the SOP rule ids used; memo is at most three sentences; checks is one `{ rule, label, status, detail }` per rule applied, status `pass`, `fail`, `flag` or `skip`. Keep it plain JavaScript with no React imports, so the eval can run it in Node. Keep `ENGINE_VERSION` up to date (`v1` in Lab 2, `v2` in Lab 3).
+`decide(claim)` in `src/engine/decide.js` returns `{ decision, amount_eur, rules, memo, checks }`: decision is `APPROVE`, `ESCALATE` or `DECLINE`; amount is 1500 for APPROVE and 0 otherwise; rules lists the SOP rule ids used; memo is at most three sentences; checks is one `{ rule, label, status, detail }` per rule applied, status `pass`, `fail`, `flag` or `skip`. The claim may carry `claim.extracted`, the note reader's answer from the handler note: `{ water_source, habitable, confidence, evidence, mode }`; it counts only when confidence is 0.7 or more. Keep it plain JavaScript with no React imports, so the eval can run it in Node. Keep `ENGINE_VERSION` up to date (`v1` in Lab 2, `v2` in Lab 3). `npm run eval` passes a case only when the decision, the amount and the cited rule are all right (CR-3).
 
 ## When the learner says "Let's start Lab N" (N is 1, 2, 3 or 4)
 
@@ -51,14 +52,15 @@ If the learner pastes a prompt from the Lab Guide instead of saying "Let's start
 
 - Follow `specs/triage-spec.md` and `kestrel/rules/`. If they disagree, the SOP wins, and you say so.
 - Use the components in `src/ui/kit.jsx` and the classes in `src/styles.css` (see `docs/ui-guide.md`), so every screen looks like one product.
-- The app recommends and a person signs (CR-1). Show the rule ids behind every decision (CR-3).
+- The app recommends and a person signs (CR-1). Show the rule ids behind every decision (CR-3). A handler confirms every decline (CR-6).
 - Fix rules, never cases: no claim ids in the engine.
-- No new dependencies, no database, no API keys. Everything runs from the files in this repo, on localhost or on Vercel.
+- No new dependencies and no database. Everything runs from the files in this repo, on localhost or on Vercel.
+- The only key is the optional LLM key in `.env`, read by the local dev server (`vite.config.js`) and by `npm run eval`. Never put a key in `src/`, never print it, never commit `.env`. With no key, the note reader uses the Recorded run in `data/llm-recorded.json`, and everything still works.
 - Every number on screen comes from a file in this repo or is measured in the browser.
 
 ## Rules
 
-- Never edit `kestrel/`, `data/`, `evals/`, `labs/` or `scripts/eval.mjs`.
+- Never edit `kestrel/`, `data/`, `evals/`, `labs/`, `scripts/` or `src/engine/vendor-v1.js`.
 - Use only the files in this repo for facts about Kestrel. If something is not there, say "not in the files".
 - Never push, force-push, merge or delete branches unless the learner asks. Never change another branch.
 - Keep chat replies short. The app and the saved files are the deliverable.

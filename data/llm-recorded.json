@@ -1,0 +1,769 @@
+{
+  "mode": "recorded",
+  "prompt": "extract-v1",
+  "fields": [
+    "water_source",
+    "habitable",
+    "confidence",
+    "evidence"
+  ],
+  "note": "Recorded run of the note reader, so the app, the evals and CI work with no API key. Same JSON shape a live model returns. No tokens were spent, so cost and latency are not measured here.",
+  "results": {
+    "SI-001": {
+      "water_source": "rain",
+      "habitable": false,
+      "confidence": 0.86,
+      "evidence": "Half the roof tiles gone, rain coming into both bedrooms."
+    },
+    "SI-002": {
+      "water_source": null,
+      "habitable": null,
+      "confidence": 0.5,
+      "evidence": "Chimney collapsed through the roof."
+    },
+    "SI-003": {
+      "water_source": null,
+      "habitable": null,
+      "confidence": 0.5,
+      "evidence": "Roof torn open."
+    },
+    "SI-004": {
+      "water_source": null,
+      "habitable": false,
+      "confidence": 0.85,
+      "evidence": "Roof partly gone."
+    },
+    "SI-005": {
+      "water_source": "rain",
+      "habitable": null,
+      "confidence": 0.86,
+      "evidence": "Roof damage, water in the living room."
+    },
+    "SI-006": {
+      "water_source": null,
+      "habitable": null,
+      "confidence": 0.5,
+      "evidence": "Tree through the roof of the top floor."
+    },
+    "SI-007": {
+      "water_source": null,
+      "habitable": null,
+      "confidence": 0.5,
+      "evidence": "Garden shed and fence blown over."
+    },
+    "SI-008": {
+      "water_source": null,
+      "habitable": null,
+      "confidence": 0.5,
+      "evidence": "Second call."
+    },
+    "SI-009": {
+      "water_source": "rain",
+      "habitable": false,
+      "confidence": 0.86,
+      "evidence": "Rain came in through the damaged roof, ceiling down in the kitchen, power off."
+    },
+    "SI-010": {
+      "water_source": "river",
+      "habitable": false,
+      "confidence": 0.92,
+      "evidence": "Neighbors say the Spaarne broke its banks."
+    },
+    "SI-011": {
+      "water_source": "rain",
+      "habitable": false,
+      "confidence": 0.86,
+      "evidence": "Flat roof gave way, water through the whole top floor."
+    },
+    "SI-012": {
+      "water_source": "rain",
+      "habitable": null,
+      "confidence": 0.86,
+      "evidence": "Water through the roof."
+    },
+    "SI-013": {
+      "water_source": null,
+      "habitable": false,
+      "confidence": 0.9,
+      "evidence": "Roof and upper floor destroyed, structural engineer called."
+    },
+    "SI-014": {
+      "water_source": "pipe",
+      "habitable": true,
+      "confidence": 0.9,
+      "evidence": "Pipe burst in the cellar during the power cut."
+    },
+    "SI-015": {
+      "water_source": "rain",
+      "habitable": null,
+      "confidence": 0.86,
+      "evidence": "Water through the roof."
+    },
+    "SI-016": {
+      "water_source": "river",
+      "habitable": false,
+      "confidence": 0.92,
+      "evidence": "IJssel over the dike road, 60 cm in the house."
+    },
+    "SI-017": {
+      "water_source": "river",
+      "habitable": false,
+      "confidence": 0.92,
+      "evidence": "River water through the ground floor."
+    },
+    "SI-018": {
+      "water_source": "river",
+      "habitable": false,
+      "confidence": 0.92,
+      "evidence": "Leie flooded the street."
+    },
+    "SI-019": {
+      "water_source": "river",
+      "habitable": null,
+      "confidence": 0.92,
+      "evidence": "Water rose two days after the storm when the river peaked."
+    },
+    "SI-020": {
+      "water_source": null,
+      "habitable": null,
+      "confidence": 0.9,
+      "evidence": "Calls to ask for the emergency payment for the second time."
+    },
+    "SI-021": {
+      "water_source": null,
+      "habitable": null,
+      "confidence": 0.5,
+      "evidence": "Freezer contents lost in the power cut."
+    },
+    "SI-022": {
+      "water_source": null,
+      "habitable": false,
+      "confidence": 0.4,
+      "evidence": "Furniture and bedding soaked, no power to the flat for days."
+    },
+    "SI-023": {
+      "water_source": null,
+      "habitable": null,
+      "confidence": 0.5,
+      "evidence": "Third contents claim in two years."
+    },
+    "SI-024": {
+      "water_source": "river",
+      "habitable": false,
+      "confidence": 0.92,
+      "evidence": "Everything downstairs ruined when the river came over the quay."
+    },
+    "HO-01": {
+      "water_source": "canal",
+      "habitable": false,
+      "confidence": 0.93,
+      "evidence": "The canal overflowed into the street and the ground floor."
+    },
+    "HO-02": {
+      "water_source": null,
+      "habitable": false,
+      "confidence": 0.85,
+      "evidence": "Roof gone."
+    },
+    "HO-03": {
+      "water_source": null,
+      "habitable": false,
+      "confidence": 0.85,
+      "evidence": "Roof and attic destroyed."
+    },
+    "HO-04": {
+      "water_source": null,
+      "habitable": false,
+      "confidence": 0.85,
+      "evidence": "Family of six in a holiday park."
+    },
+    "HO-05": {
+      "water_source": null,
+      "habitable": false,
+      "confidence": 0.35,
+      "evidence": "Water inside, the policyholder could not say where it came from."
+    },
+    "HO-06": {
+      "water_source": null,
+      "habitable": null,
+      "confidence": 0.5,
+      "evidence": "Lives alone, oxygen at home."
+    },
+    "SH-001": {
+      "water_source": null,
+      "habitable": false,
+      "confidence": 0.85,
+      "evidence": "Gable wall damaged, no power."
+    },
+    "SH-002": {
+      "water_source": null,
+      "habitable": null,
+      "confidence": 0.5,
+      "evidence": "Tree on the roof, family with relatives."
+    },
+    "SH-003": {
+      "water_source": null,
+      "habitable": false,
+      "confidence": 0.85,
+      "evidence": "Gable wall damaged, no power."
+    },
+    "SH-004": {
+      "water_source": null,
+      "habitable": null,
+      "confidence": 0.5,
+      "evidence": "Tree on the roof, family with relatives."
+    },
+    "SH-005": {
+      "water_source": null,
+      "habitable": false,
+      "confidence": 0.85,
+      "evidence": "Gable wall damaged, no power."
+    },
+    "SH-006": {
+      "water_source": null,
+      "habitable": false,
+      "confidence": 0.85,
+      "evidence": "Roof tiles gone over the bedrooms."
+    },
+    "SH-007": {
+      "water_source": "rain",
+      "habitable": false,
+      "confidence": 0.86,
+      "evidence": "Roof partly torn off, rain inside."
+    },
+    "SH-008": {
+      "water_source": "rain",
+      "habitable": false,
+      "confidence": 0.86,
+      "evidence": "Roof partly torn off, rain inside."
+    },
+    "SH-009": {
+      "water_source": null,
+      "habitable": false,
+      "confidence": 0.85,
+      "evidence": "Gable wall damaged, no power."
+    },
+    "SH-010": {
+      "water_source": null,
+      "habitable": false,
+      "confidence": 0.85,
+      "evidence": "Roof tiles gone over the bedrooms."
+    },
+    "SH-011": {
+      "water_source": null,
+      "habitable": false,
+      "confidence": 0.85,
+      "evidence": "Roof tiles gone over the bedrooms."
+    },
+    "SH-012": {
+      "water_source": null,
+      "habitable": false,
+      "confidence": 0.85,
+      "evidence": "Roof tiles gone over the bedrooms."
+    },
+    "SH-013": {
+      "water_source": null,
+      "habitable": false,
+      "confidence": 0.85,
+      "evidence": "Gable wall damaged, no power."
+    },
+    "SH-014": {
+      "water_source": null,
+      "habitable": null,
+      "confidence": 0.5,
+      "evidence": "Tree on the roof, family with relatives."
+    },
+    "SH-015": {
+      "water_source": null,
+      "habitable": false,
+      "confidence": 0.85,
+      "evidence": "Gable wall damaged, no power."
+    },
+    "SH-016": {
+      "water_source": null,
+      "habitable": false,
+      "confidence": 0.85,
+      "evidence": "Roof tiles gone over the bedrooms."
+    },
+    "SH-017": {
+      "water_source": null,
+      "habitable": null,
+      "confidence": 0.5,
+      "evidence": "Tree on the roof, family with relatives."
+    },
+    "SH-018": {
+      "water_source": null,
+      "habitable": false,
+      "confidence": 0.85,
+      "evidence": "Roof tiles gone over the bedrooms."
+    },
+    "SH-019": {
+      "water_source": null,
+      "habitable": false,
+      "confidence": 0.85,
+      "evidence": "Roof tiles gone over the bedrooms."
+    },
+    "SH-020": {
+      "water_source": null,
+      "habitable": false,
+      "confidence": 0.85,
+      "evidence": "Roof tiles gone over the bedrooms."
+    },
+    "SH-021": {
+      "water_source": null,
+      "habitable": false,
+      "confidence": 0.85,
+      "evidence": "Roof tiles gone over the bedrooms."
+    },
+    "SH-022": {
+      "water_source": null,
+      "habitable": false,
+      "confidence": 0.85,
+      "evidence": "Gable wall damaged, no power."
+    },
+    "SH-023": {
+      "water_source": "rain",
+      "habitable": false,
+      "confidence": 0.86,
+      "evidence": "Roof partly torn off, rain inside."
+    },
+    "SH-024": {
+      "water_source": null,
+      "habitable": false,
+      "confidence": 0.85,
+      "evidence": "Gable wall damaged, no power."
+    },
+    "SH-025": {
+      "water_source": "rain",
+      "habitable": false,
+      "confidence": 0.86,
+      "evidence": "Roof partly torn off, rain inside."
+    },
+    "SH-026": {
+      "water_source": null,
+      "habitable": false,
+      "confidence": 0.85,
+      "evidence": "Roof tiles gone over the bedrooms."
+    },
+    "SH-027": {
+      "water_source": null,
+      "habitable": false,
+      "confidence": 0.85,
+      "evidence": "Roof tiles gone over the bedrooms."
+    },
+    "SH-028": {
+      "water_source": null,
+      "habitable": false,
+      "confidence": 0.85,
+      "evidence": "Roof tiles gone over the bedrooms."
+    },
+    "SH-029": {
+      "water_source": "rain",
+      "habitable": false,
+      "confidence": 0.86,
+      "evidence": "Roof partly torn off, rain inside."
+    },
+    "SH-030": {
+      "water_source": "rain",
+      "habitable": false,
+      "confidence": 0.86,
+      "evidence": "Roof partly torn off, rain inside."
+    },
+    "SH-031": {
+      "water_source": "rain",
+      "habitable": false,
+      "confidence": 0.86,
+      "evidence": "Water through the flat roof, power off."
+    },
+    "SH-032": {
+      "water_source": "rain",
+      "habitable": false,
+      "confidence": 0.86,
+      "evidence": "Rain through the roof, ceilings down."
+    },
+    "SH-033": {
+      "water_source": "rain",
+      "habitable": false,
+      "confidence": 0.86,
+      "evidence": "Water through the flat roof, power off."
+    },
+    "SH-034": {
+      "water_source": "rain",
+      "habitable": false,
+      "confidence": 0.86,
+      "evidence": "Skylight smashed, top floor soaked."
+    },
+    "SH-035": {
+      "water_source": "rain",
+      "habitable": false,
+      "confidence": 0.86,
+      "evidence": "Water through the flat roof, power off."
+    },
+    "SH-036": {
+      "water_source": "rain",
+      "habitable": false,
+      "confidence": 0.86,
+      "evidence": "Rain through the roof, ceilings down."
+    },
+    "SH-037": {
+      "water_source": "rain",
+      "habitable": false,
+      "confidence": 0.86,
+      "evidence": "Rain through the roof, ceilings down."
+    },
+    "SH-038": {
+      "water_source": "rain",
+      "habitable": false,
+      "confidence": 0.86,
+      "evidence": "Rain through the roof, ceilings down."
+    },
+    "SH-039": {
+      "water_source": "rain",
+      "habitable": false,
+      "confidence": 0.86,
+      "evidence": "Rain through the roof, ceilings down."
+    },
+    "SH-040": {
+      "water_source": "rain",
+      "habitable": false,
+      "confidence": 0.86,
+      "evidence": "Skylight smashed, top floor soaked."
+    },
+    "SH-041": {
+      "water_source": "rain",
+      "habitable": false,
+      "confidence": 0.86,
+      "evidence": "Skylight smashed, top floor soaked."
+    },
+    "SH-042": {
+      "water_source": "rain",
+      "habitable": false,
+      "confidence": 0.86,
+      "evidence": "Rain through the roof, ceilings down."
+    },
+    "SH-043": {
+      "water_source": "rain",
+      "habitable": false,
+      "confidence": 0.86,
+      "evidence": "Rain through the roof, ceilings down."
+    },
+    "SH-044": {
+      "water_source": "rain",
+      "habitable": false,
+      "confidence": 0.86,
+      "evidence": "Skylight smashed, top floor soaked."
+    },
+    "SH-045": {
+      "water_source": "rain",
+      "habitable": false,
+      "confidence": 0.86,
+      "evidence": "Skylight smashed, top floor soaked."
+    },
+    "SH-046": {
+      "water_source": "rain",
+      "habitable": false,
+      "confidence": 0.86,
+      "evidence": "Water through the flat roof, power off."
+    },
+    "SH-047": {
+      "water_source": "rain",
+      "habitable": false,
+      "confidence": 0.86,
+      "evidence": "Water through the flat roof, power off."
+    },
+    "SH-048": {
+      "water_source": "rain",
+      "habitable": false,
+      "confidence": 0.86,
+      "evidence": "Skylight smashed, top floor soaked."
+    },
+    "SH-049": {
+      "water_source": "rain",
+      "habitable": false,
+      "confidence": 0.86,
+      "evidence": "Skylight smashed, top floor soaked."
+    },
+    "SH-050": {
+      "water_source": "rain",
+      "habitable": false,
+      "confidence": 0.86,
+      "evidence": "Water through the flat roof, power off."
+    },
+    "SH-051": {
+      "water_source": "rain",
+      "habitable": false,
+      "confidence": 0.86,
+      "evidence": "Skylight smashed, top floor soaked."
+    },
+    "SH-052": {
+      "water_source": "rain",
+      "habitable": false,
+      "confidence": 0.86,
+      "evidence": "Rain through the roof, ceilings down."
+    },
+    "SH-053": {
+      "water_source": "rain",
+      "habitable": false,
+      "confidence": 0.86,
+      "evidence": "Water through the flat roof, power off."
+    },
+    "SH-054": {
+      "water_source": "rain",
+      "habitable": false,
+      "confidence": 0.86,
+      "evidence": "Skylight smashed, top floor soaked."
+    },
+    "SH-055": {
+      "water_source": "rain",
+      "habitable": false,
+      "confidence": 0.86,
+      "evidence": "Skylight smashed, top floor soaked."
+    },
+    "SH-056": {
+      "water_source": "rain",
+      "habitable": false,
+      "confidence": 0.86,
+      "evidence": "Rain through the roof, ceilings down."
+    },
+    "SH-057": {
+      "water_source": "rain",
+      "habitable": false,
+      "confidence": 0.86,
+      "evidence": "Water through the flat roof, power off."
+    },
+    "SH-058": {
+      "water_source": "rain",
+      "habitable": false,
+      "confidence": 0.86,
+      "evidence": "Water through the flat roof, power off."
+    },
+    "SH-059": {
+      "water_source": "river",
+      "habitable": false,
+      "confidence": 0.92,
+      "evidence": "Dike road under water, house flooded."
+    },
+    "SH-060": {
+      "water_source": null,
+      "habitable": false,
+      "confidence": 0.35,
+      "evidence": "Water inside on the ground floor."
+    },
+    "SH-061": {
+      "water_source": "river",
+      "habitable": false,
+      "confidence": 0.92,
+      "evidence": "Dike road under water, house flooded."
+    },
+    "SH-062": {
+      "water_source": null,
+      "habitable": false,
+      "confidence": 0.35,
+      "evidence": "Water inside on the ground floor."
+    },
+    "SH-063": {
+      "water_source": "river",
+      "habitable": false,
+      "confidence": 0.92,
+      "evidence": "Street flooded from the river, water inside."
+    },
+    "SH-064": {
+      "water_source": null,
+      "habitable": false,
+      "confidence": 0.35,
+      "evidence": "Water inside on the ground floor."
+    },
+    "SH-065": {
+      "water_source": "river",
+      "habitable": false,
+      "confidence": 0.92,
+      "evidence": "Dike road under water, house flooded."
+    },
+    "SH-066": {
+      "water_source": "river",
+      "habitable": false,
+      "confidence": 0.92,
+      "evidence": "Street flooded from the river, water inside."
+    },
+    "SH-067": {
+      "water_source": "river",
+      "habitable": false,
+      "confidence": 0.92,
+      "evidence": "River water on the ground floor."
+    },
+    "SH-068": {
+      "water_source": "river",
+      "habitable": false,
+      "confidence": 0.92,
+      "evidence": "Dike road under water, house flooded."
+    },
+    "SH-069": {
+      "water_source": "river",
+      "habitable": false,
+      "confidence": 0.92,
+      "evidence": "Dike road under water, house flooded."
+    },
+    "SH-070": {
+      "water_source": "river",
+      "habitable": false,
+      "confidence": 0.92,
+      "evidence": "Dike road under water, house flooded."
+    },
+    "SH-071": {
+      "water_source": "river",
+      "habitable": false,
+      "confidence": 0.92,
+      "evidence": "Street flooded from the river, water inside."
+    },
+    "SH-072": {
+      "water_source": "river",
+      "habitable": false,
+      "confidence": 0.92,
+      "evidence": "Street flooded from the river, water inside."
+    },
+    "SH-073": {
+      "water_source": null,
+      "habitable": false,
+      "confidence": 0.4,
+      "evidence": "Furniture soaked, no power for days."
+    },
+    "SH-074": {
+      "water_source": null,
+      "habitable": false,
+      "confidence": 0.4,
+      "evidence": "Furniture soaked, no power for days."
+    },
+    "SH-075": {
+      "water_source": null,
+      "habitable": false,
+      "confidence": 0.4,
+      "evidence": "Furniture soaked, no power for days."
+    },
+    "SH-076": {
+      "water_source": null,
+      "habitable": false,
+      "confidence": 0.4,
+      "evidence": "Furniture soaked, no power for days."
+    },
+    "SH-077": {
+      "water_source": null,
+      "habitable": false,
+      "confidence": 0.4,
+      "evidence": "Furniture soaked, no power for days."
+    },
+    "SH-078": {
+      "water_source": null,
+      "habitable": false,
+      "confidence": 0.85,
+      "evidence": "Bedding and clothes ruined, staying with family."
+    },
+    "SH-079": {
+      "water_source": null,
+      "habitable": false,
+      "confidence": 0.85,
+      "evidence": "Bedding and clothes ruined, staying with family."
+    },
+    "SH-080": {
+      "water_source": null,
+      "habitable": false,
+      "confidence": 0.4,
+      "evidence": "Furniture soaked, no power for days."
+    },
+    "SH-081": {
+      "water_source": null,
+      "habitable": false,
+      "confidence": 0.85,
+      "evidence": "Roof tiles gone over the bedrooms."
+    },
+    "SH-082": {
+      "water_source": null,
+      "habitable": null,
+      "confidence": 0.5,
+      "evidence": "Tree on the roof, family with relatives."
+    },
+    "SH-083": {
+      "water_source": null,
+      "habitable": false,
+      "confidence": 0.85,
+      "evidence": "Roof tiles gone over the bedrooms."
+    },
+    "SH-084": {
+      "water_source": "rain",
+      "habitable": false,
+      "confidence": 0.86,
+      "evidence": "Roof partly torn off, rain inside."
+    },
+    "SH-085": {
+      "water_source": "rain",
+      "habitable": false,
+      "confidence": 0.86,
+      "evidence": "Water through the flat roof, power off."
+    },
+    "SH-086": {
+      "water_source": "rain",
+      "habitable": false,
+      "confidence": 0.86,
+      "evidence": "Water through the flat roof, power off."
+    },
+    "SH-087": {
+      "water_source": "rain",
+      "habitable": false,
+      "confidence": 0.86,
+      "evidence": "Skylight smashed, top floor soaked."
+    },
+    "SH-088": {
+      "water_source": "rain",
+      "habitable": false,
+      "confidence": 0.86,
+      "evidence": "Rain through the roof, ceilings down."
+    },
+    "SH-089": {
+      "water_source": "river",
+      "habitable": false,
+      "confidence": 0.92,
+      "evidence": "Dike road under water, house flooded."
+    },
+    "SH-090": {
+      "water_source": "river",
+      "habitable": false,
+      "confidence": 0.92,
+      "evidence": "Dike road under water, house flooded."
+    },
+    "SH-091": {
+      "water_source": "river",
+      "habitable": false,
+      "confidence": 0.92,
+      "evidence": "Dike road under water, house flooded."
+    },
+    "SH-092": {
+      "water_source": "river",
+      "habitable": false,
+      "confidence": 0.92,
+      "evidence": "Street flooded from the river, water inside."
+    },
+    "SH-093": {
+      "water_source": null,
+      "habitable": false,
+      "confidence": 0.85,
+      "evidence": "Bedding and clothes ruined, staying with family."
+    },
+    "SH-094": {
+      "water_source": null,
+      "habitable": false,
+      "confidence": 0.4,
+      "evidence": "Furniture soaked, no power for days."
+    },
+    "SH-095": {
+      "water_source": null,
+      "habitable": false,
+      "confidence": 0.4,
+      "evidence": "Furniture soaked, no power for days."
+    },
+    "SH-096": {
+      "water_source": null,
+      "habitable": false,
+      "confidence": 0.85,
+      "evidence": "Bedding and clothes ruined, staying with family."
+    }
+  }
+}

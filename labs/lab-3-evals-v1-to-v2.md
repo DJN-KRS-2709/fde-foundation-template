@@ -35,9 +35,9 @@ The agent reads this file and the files below, proposes a short plan, and waits.
 ```text
 Run the eval on my engine with npm run eval. Save the terminal summary to outputs/03-evals/v1-eval.txt.
 
-For every failed case, read the claim in data/claims.json, the expected answer in evals/golden-set.json and the rule in kestrel/rules/sop-emergency-advance.md. Explain in one line each why my engine got it wrong. Critical safety failures first.
+For every failed case, read the claim in data/claims.json, the expected answer in evals/golden-set.json and the rule in kestrel/rules/sop-emergency-advance.md. Explain in one line each why my engine got it wrong. Critical safety failures first. A case also fails when the decision is right but the rule it cites is wrong (CR-3).
 
-Then fix src/engine/decide.js so it follows the SOP. Fix the rule, never the case: no claim ids in the code. Set ENGINE_VERSION to "v2". Run npm run eval again, save the summary to outputs/03-evals/v2-eval.txt, and show me v1 and v2 side by side: pass rate, critical safety failures and the result per claim type.
+Then fix src/engine/decide.js so it follows the SOP, including SOP-4 when the water source is empty: use the note reader's answer in claim.extracted only when its confidence is 0.7 or more, otherwise escalate, unless the river flood add-on is in force. Fix the rule, never the case: no claim ids in the code. Set ENGINE_VERSION to "v2". Run npm run eval again, save the summary to outputs/03-evals/v2-eval.txt, and show me v1 and v2 side by side: pass rate, critical safety failures and the result per claim type.
 ```
 
 ## Step 2. Self-check

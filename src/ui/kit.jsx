@@ -65,13 +65,14 @@ export const DecisionBadge = ({ decision, short = true }) => (
 export const TypeBadge = ({ type }) => <span className="badge type">{TYPE_LABEL[type] || type}</span>;
 export const RuleBadge = ({ rule }) => <span className="badge rule">{rule}</span>;
 
+// Waiting time against the promise: teal within it, then amber (up to 3x), red (up to 7 days), dark red beyond.
 export function Sla({ hours, promise = 24 }) {
-  const ok = hours <= promise;
+  const level = hours <= promise ? "ok" : hours <= promise * 3 ? "warn" : hours <= 168 ? "late" : "severe";
   const w = Math.min(100, Math.round((hours / (promise * 6)) * 100));
   return (
-    <div className="sla" title={`Waiting ${hours} h. Promise: ${promise} h.`}>
-      <span className={`num small ${ok ? "" : "cell-main"}`} style={{ color: ok ? "inherit" : "var(--decline)" }}>{waitLabel(hours)}</span>
-      <span className="bar"><i className={ok ? "ok" : ""} style={{ width: `${w}%` }} /></span>
+    <div className={`sla ${level}`} title={`Waiting ${hours} h. Promise: ${promise} h.`}>
+      <span className="num small">{waitLabel(hours)}</span>
+      <span className="bar"><i style={{ width: `${w}%` }} /></span>
     </div>
   );
 }

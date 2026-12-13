@@ -38,19 +38,19 @@ The agent reads this file and the files below, proposes a short plan, and waits.
 ## Step 1. Run prompt
 
 ```text
-Add a Shadow mode and go-live tab to ClaimPilot Triage. First read kestrel/rules/go-live-rule.md, data/shadow-log.json and data/ops.json.
+Add a Shadow mode and go-live tab to ClaimPilot Triage. First read kestrel/rules/go-live-rule.md, kestrel/rules/compliance-rules.md, data/shadow-log.json and data/ops.json.
 
-1. Add a second item to the sidebar and a new screen in src/features/. Run my engine on all 80 shadow claims in data/shadow-log.json and compare it with the handler's decision. Per claim type, show agreement, critical errors (my engine approved where the handler found a critical error), the number of claims, and the eval result per claim type from public/eval-report.json.
+1. Add a second item to the sidebar and a new screen in src/features/. Run my engine on every claim in data/shadow-log.json and compare it with the handler's decision. Per claim type, show agreement with its 95% confidence interval, safe deferrals (my engine escalated, the handler then decided) apart from disagreements, critical errors counted from the claim facts against C1 to C5 whenever my engine approves, the human critical errors the handlers made, the number of claims, and the eval result per claim type from public/eval-report.json and public/eval-report-holdout.json.
 
-2. Apply the go-live rule from kestrel/rules/go-live-rule.md per claim type. Show GO, STAYS IN SHADOW or STAYS HUMAN, with the reason for each.
+2. Apply all four conditions of the go-live rule in kestrel/rules/go-live-rule.md per claim type, including zero critical errors in the latest eval. Show GO, STAYS IN SHADOW or STAYS HUMAN, with the reason for each.
 
-3. Show my eval history from public/eval-history.json as a small v1 to v2 chart, and the cost and speed per claim from data/ops.json and the handler minutes in the shadow log.
+3. Show my eval history from public/eval-history.json as a small v1 to v2 chart with the jump and the held-out result next to it. Show cost and speed per claim, and the 24-hour promise: the share of shadow claims decided within 24 hours today (handler hours_to_decision) and with ClaimPilot (approvals and declines wait for a team lead, escalations still take the handler's time).
 
-4. Add a kill switch in the top bar (CR-5). When it is off, every claim in the queue goes to a handler and a banner says so. Remember the setting in the browser.
+4. Add a kill switch for each claim type (CR-5). When one is off, every claim of that type goes to a handler and a banner says so. Remember the settings in the browser, and say on screen that this is a local stand-in for the server-side switch.
 
 5. End the screen with the ask for the Head of Claims, written from the results.
 
-6. Add a third sidebar item, Go-Live Brief: one printable page for the Head of Claims, built from the same numbers, my spec in specs/triage-spec.md and my eval runs (the golden set before and after, the held-out set, and the critical safety failures I fixed from outputs/03-evals/v1-eval.txt). Show the recommendation (GO, CONDITIONAL GO or NO-GO), the gate per claim type with agreement, critical errors, cost and speed, the authority boundary (the engine recommends, a named team lead signs every payment, CR-1), known limitations, the rollback rule, a sign-off line with GO / CONDITIONAL GO / NO-GO and the named kill switch owner, and five lines under Remaining before full handover: customer repo and credentials ownership, CI evals and drift alerts, an incident runbook, role-based training and hypercare, and a supervised customer run. Add a Print / Save PDF button that calls window.print(), with print styles so it prints as one clean A4 page. Save the same brief as text in outputs/04-go-live-brief.md.
+6. Add a third sidebar item, Go-Live Brief: one printable page for the Head of Claims, built from the same numbers, my spec in specs/triage-spec.md and my eval runs (the golden set before and after, the held-out set, and the critical safety failures I fixed from outputs/03-evals/v1-eval.txt). Show the recommendation (GO, CONDITIONAL GO or NO-GO) with the decision date from data/shadow-log.json, the gate per claim type with agreement and its interval, safe deferrals, critical errors, the eval, cost and the 24-hour promise, the authority boundary (the engine recommends, a named team lead signs every payment, CR-1; a handler confirms every decline, CR-6), known limitations, the rollback rule, a sign-off line with GO / CONDITIONAL GO / NO-GO and the named kill switch owner, and five lines under Remaining before full handover: customer repo and credentials ownership, CI evals and drift alerts, an incident runbook, role-based training and hypercare, and a supervised customer run. Add a Print / Save PDF button that calls window.print(), with print styles so it prints as one clean A4 page. Save the same brief as text in outputs/04-go-live-brief.md.
 
 Every number on the screen must come from a file in this repo or be measured in the browser. Use src/ui/kit.jsx and src/styles.css. Run npm run build when you are done.
 ```
@@ -63,8 +63,9 @@ Say **Self-check** in the same session, or paste this:
 Check the tab before I demo it.
 1. For every number on the Shadow mode screen, name the file or the calculation it comes from. Remove any number you cannot trace.
 2. Recount agreement for one claim type straight from data/shadow-log.json and compare it with the screen.
-3. Turn the kill switch off and on. Confirm the queue sends every claim to a handler while it is off.
-4. Compare the Go-Live Brief with the Shadow tab and outputs/04-go-live-brief.md. Every gate and number must match, and the print preview must fit one page.
+3. Turn one claim type's kill switch off and on. Confirm the queue sends only that type to a handler while it is off.
+4. Test the rule the other way: swap in an engine that approves everything and confirm every claim type fails the gate on critical errors. Put my engine back.
+5. Compare the Go-Live Brief with the Shadow tab and outputs/04-go-live-brief.md. Every gate and number must match, and the print preview must fit one page.
 Save it to outputs/04-ship/self-check.md. Last, add one change to my first prompt that would have got it right the first time, under the heading Better prompt.
 ```
 
@@ -82,7 +83,7 @@ The AI did the building and the first check. The call is yours. Write it in `out
 
 | Path | What it holds |
 |---|---|
-| `src/features/ and src/App.jsx` | The Shadow mode and go-live tab, the Go-Live Brief, and the kill switch in the top bar |
+| `src/features/ and src/App.jsx` | The Shadow mode and go-live tab, the Go-Live Brief, and a kill switch per claim type |
 | `outputs/04-go-live-brief.md` | The one-page Go-Live and Handover Brief, the same as the printed page |
 | `outputs/04-ship/self-check.md` | Where every number comes from, and the better prompt |
 | `outputs/04-ship/my-call.md` | Your go or no-go per claim type, and your URL if you shipped |
@@ -91,7 +92,7 @@ The AI did the building and the first check. The call is yours. Write it in `out
 
 1. Run npm run eval once more, so public/eval-report.json has your latest numbers.
 2. Bring your work onto main in your own repo: git checkout main, then git merge lab-4-yourname, then git push.
-3. Go to vercel.com/new, choose Import next to your fde-foundation repository, and click Deploy. Vercel detects Vite on its own: no settings to change, no keys, no database.
+3. Go to vercel.com/new, choose Import next to your fde-foundation repository, and click Deploy. Vercel detects Vite on its own: no settings to change, no database, and no key (the live URL shows the note reader's Recorded run).
 4. About a minute later you have a live URL. localhost works exactly the same for the demo.
 
 ## Then: your Live Certification Product Demo
@@ -103,7 +104,7 @@ Live, 3 to 5 minutes plus 3 minutes of questions. You demo the ClaimPilot Triage
 | Problem and spec | Opens with Kestrel's promise, 24 hours against 11 days, names the one workflow, and shows the spec the app was built against |
 | Working product | Live on localhost or a Vercel URL: the triage queue, the Claim Inspector with its rule trace, and one fact changed on a claim live |
 | Evals, v1 to v2 | Shows the v1 score and its critical safety failures, what was fixed and why, the v2 score and the held-out result |
-| Go or no-go and kill switch | Calls go-live by claim type from the Shadow tab against the agreed rule, flips the kill switch to show rollback, and leaves the one-page Go-Live Brief |
+| Go or no-go and kill switch | Calls go-live by claim type from the Shadow tab against the agreed rule, flips one claim type's kill switch to show rollback, and leaves the one-page Go-Live Brief |
 | Ask and Q&A | Ends on one ask with a date, finishes in 3 to 5 minutes, then answers two questions without inventing a number |
 
 Scored 0 to 4 on five criteria. Pass: 14 of 20, with no criterion at 0. One retake is included.

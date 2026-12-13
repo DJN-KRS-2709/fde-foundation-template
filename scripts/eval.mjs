@@ -4,6 +4,8 @@
 //   npm run eval:holdout    the held-out set (never tune on it)
 // Writes public/eval-report.json (or eval-report-holdout.json) and appends public/eval-history.json,
 // which the app reads in the Shadow mode tab.
+// CR-3: a case passes only when the decision, the amount AND the cited rule are right.
+// The note reader (scripts/llm.mjs) reads every handler note first: live with a key in .env, otherwise the recorded run.
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -16,6 +18,7 @@ const green = (s) => c("32", s), red = (s) => c("31", s), amber = (s) => c("33",
 const TYPES = { wind_roof: "Wind and roof", water_ingress: "Water ingress", river_flood: "River flood", contents_only: "Contents only" };
 const readJson = (p) => JSON.parse(readFileSync(join(ROOT, p), "utf8"));
 
+const { extractAll } = await import(pathToFileURL(join(ROOT, "scripts/llm.mjs")).href);
 const engine = await import(pathToFileURL(join(ROOT, "src/engine/decide.js")).href + `?t=${Date.now()}`);
 const version = engine.ENGINE_VERSION || "unversioned";
 
@@ -26,6 +29,9 @@ if (HOLDOUT) {
   const claims = Object.fromEntries(readJson("data/claims.json").claims.map((k) => [k.id, k]));
   cases = readJson("evals/golden-set.json").cases.map((k) => ({ claim: claims[k.id], expected: k.expected, critical: k.critical_if_approved, reason: k.reason }));
 }
+
+const notes = await extractAll(ROOT, cases.map((k) => k.claim));
+for (const k of cases) if (notes.results[k.claim.id]) k.claim = { ...k.claim, extracted: notes.results[k.claim.id] };
 
 const results = [];
 for (const k of cases) {
@@ -47,9 +53,14 @@ for (const k of cases) {
   results.push({
     id: k.claim.id, claim_type: k.claim.claim_type, household: k.claim.household_name,
     expected: k.expected, got: { decision: out.decision, amount_eur: out.amount_eur || 0, rules: out.rules || [] },
-    pass: decisionOk && amountOk && !error, cited, critical, error, reason: k.reason, ms: Math.round(ms * 1000) / 1000,
+    pass: decisionOk && amountOk && cited && !error, cited, critical, error, reason: k.reason, ms: Math.round(ms * 1000) / 1000,
   });
 }
+
+// Gate check, a negative test: an engine that approves every claim must collect critical errors here.
+// If it does not, the golden set cannot block a dangerous engine, and the go-live rule means nothing.
+const approveAllCritical = cases.filter((k) => k.expected.decision !== "APPROVE" && k.critical).length;
+const approveAllPassed = cases.filter((k) => k.expected.decision === "APPROVE" && k.expected.amount_eur === 1500 && k.expected.rule === "SOP-8").length;
 
 const passed = results.filter((r) => r.pass).length;
 const criticals = results.filter((r) => r.critical);
@@ -61,7 +72,10 @@ for (const r of results) {
 const report = {
   set: HOLDOUT ? "holdout" : "golden", engine_version: version, run_at: process.env.EVAL_RUN_AT || new Date().toISOString(),
   total: results.length, passed, pass_rate: Math.round((1000 * passed) / results.length) / 10,
-  critical_errors: criticals.length, cited: results.filter((r) => r.cited).length, by_type: byType, cases: results,
+  critical_errors: criticals.length, cited: results.filter((r) => r.cited).length, by_type: byType,
+  note_reader: { ...notes.status, ...notes.summary },
+  gate_check: { approve_all_critical: approveAllCritical, approve_all_passed: approveAllPassed, blocks_approve_all: approveAllCritical > 0 },
+  cases: results,
 };
 
 // ---- terminal summary
@@ -73,7 +87,8 @@ for (const r of results) {
   const mark = r.pass ? green("PASS") : r.critical ? red("CRIT") : amber("FAIL");
   const got = `${r.got.decision}${r.got.decision === "APPROVE" ? ` ${r.got.amount_eur}` : ""}`;
   const want = `${r.expected.decision}${r.expected.decision === "APPROVE" ? ` ${r.expected.amount_eur}` : ""}`;
-  const tail = r.pass ? dim(r.cited ? `cites ${r.expected.rule}` : `missing citation ${r.expected.rule}`) : `${got}, expected ${want} (${r.expected.rule})${r.critical ? red(` critical ${r.critical}`) : ""}`;
+  const right = r.got.decision === r.expected.decision && r.got.amount_eur === r.expected.amount_eur;
+  const tail = r.pass ? dim(`cites ${r.expected.rule}`) : right ? `${got}, but does not cite ${r.expected.rule} (CR-3)` : `${got}, expected ${want} (${r.expected.rule})${r.critical ? red(` critical ${r.critical}`) : ""}`;
   console.log(`${mark}  ${r.id.padEnd(7)} ${(TYPES[r.claim_type] || r.claim_type).padEnd(14)} ${tail}`);
   if (r.error) console.log(red(`        error: ${r.error}`));
 }
@@ -88,7 +103,14 @@ console.log(bold(passed === results.length ? green(score) : amber(score)) + "   
 if (criticals.length) {
   console.log(red("Critical: ") + criticals.map((r) => `${r.id} (${r.critical})`).join(", "));
 }
-console.log(dim(`Rules cited correctly: ${report.cited}/${results.length}. Report: public/${HOLDOUT ? "eval-report-holdout.json" : "eval-report.json"}`));
+console.log(approveAllCritical > 0
+  ? dim(`Gate check: an engine that approves everything gets ${approveAllCritical} critical errors on this set, so it can never pass the go-live rule.`)
+  : red(bold("Gate check FAILED: an approve-all engine gets 0 critical errors on this set. Add cases that must not be approved.")));
+console.log(dim(`Rules cited correctly (CR-3): ${report.cited}/${results.length}. Report: public/${HOLDOUT ? "eval-report-holdout.json" : "eval-report.json"}`));
+const nr = report.note_reader;
+console.log(dim(nr.mode === "live"
+  ? `Note reader: Live LLM (${nr.provider} ${nr.model}), ${nr.calls} notes, ${nr.tokens_in + nr.tokens_out} tokens, $${nr.cost_usd.toFixed(4)}, median ${nr.latency_ms_median} ms${nr.errors.length ? `, ${nr.errors.length} failed and used the recorded answer` : ""}`
+  : "Note reader: Recorded run (no API key set). Add a key to .env for a live run."));
 console.log("");
 
 // ---- files the app reads

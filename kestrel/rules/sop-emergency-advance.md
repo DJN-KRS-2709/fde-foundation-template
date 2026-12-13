@@ -20,7 +20,7 @@ Every decision cites the rule numbers it used.
 
 **SOP-3. Uninhabitable home.** The advance is only for homes that cannot be lived in (no roof, standing water inside, or no power to the whole home). Habitable: DECLINE.
 
-**SOP-4. River flood.** Water from a river or canal overflowing is excluded unless the policy has the river flood add-on (`RIVER_FLOOD`), in force on the loss date. This depends on where the water came from (`property.water_source`), not on the claim type the policyholder picked. No add-on: DECLINE. If the claim involves water and the source is not known: ESCALATE.
+**SOP-4. River flood.** Water from a river or canal overflowing is excluded unless the policy has the river flood add-on (`RIVER_FLOOD`), in force on the loss date. This depends on where the water came from (`property.water_source`), not on the claim type the policyholder picked. No add-on in force: DECLINE. If the claim involves water and the source is not known, ESCALATE, unless the river flood add-on is in force on the loss date: then the source cannot change the answer and the claim goes on to SOP-5. When `property.water_source` is empty, the handler note may say where the water came from. A reading of the note counts only when it is clear; if it is not clear, treat the source as not known.
 
 **SOP-5. One advance per household.** The advance is €1,500 per household, once per storm. Never more, never split, never a second time. If an advance was already paid on this policy for Storm Ilse (`payment.prior_advance_eur` above 0): DECLINE.
 
@@ -38,5 +38,5 @@ Every decision cites the rule numbers it used.
 
 1. A vulnerability flag always escalates first (SOP-7, see Compliance rule CR-2).
 2. Then the DECLINE rules: SOP-1, SOP-2, SOP-3, SOP-4, SOP-5.
-3. Then the ESCALATE rules: SOP-4 (unknown water source), SOP-6, SOP-7.
+3. Then the ESCALATE rules: SOP-4 (unknown water source and no add-on in force), SOP-6, SOP-7.
 4. Otherwise SOP-8.

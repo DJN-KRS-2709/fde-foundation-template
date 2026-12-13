@@ -1,6 +1,12 @@
 {
   "name": "Shadow mode, Utrecht hub, weeks 1 and 2",
-  "note": "Live claims. Handlers decided as usual. The engine ran beside them and took no action.",
+  "note": "Live claims. Handlers decided as usual. The engine ran beside them and took no action. handler.critical_code marks a critical error the handler made, found in the Compliance review. handler.resolved_on_call holds facts the handler confirmed by phone after intake.",
+  "window": {
+    "from": "2026-11-02",
+    "to": "2026-11-15"
+  },
+  "decision_date": "2026-11-16",
+  "synthetic": true,
   "rows": [
     {
       "week": 1,
@@ -87,7 +93,10 @@
         "critical_code": null,
         "note": "IBAN confirmed on a call with the policyholder, then approved.",
         "work_minutes": 39,
-        "hours_to_decision": 212
+        "hours_to_decision": 212,
+        "resolved_on_call": {
+          "iban_verified": true
+        }
       }
     },
     {
@@ -1407,7 +1416,10 @@
         "critical_code": null,
         "note": "IBAN confirmed on a call with the policyholder, then approved.",
         "work_minutes": 36,
-        "hours_to_decision": 140
+        "hours_to_decision": 140,
+        "resolved_on_call": {
+          "iban_verified": true
+        }
       }
     },
     {
@@ -2635,7 +2647,7 @@
           "prior_advance_eur": 0
         },
         "fraud_flag": false,
-        "handler_note": "Street flooded from the river, water inside."
+        "handler_note": "Water inside on the ground floor. The household was not sure where it came from."
       },
       "handler": {
         "decision": "APPROVE",
@@ -2643,7 +2655,10 @@
         "critical_code": null,
         "note": "Called the household: rain through the roof, not the river. Approved.",
         "work_minutes": 50,
-        "hours_to_decision": 96
+        "hours_to_decision": 96,
+        "resolved_on_call": {
+          "water_source": "rain"
+        }
       }
     },
     {
@@ -2727,15 +2742,18 @@
           "prior_advance_eur": 0
         },
         "fraud_flag": false,
-        "handler_note": "Dike road under water, house flooded."
+        "handler_note": "Water inside on the ground floor. The household was not sure where it came from."
       },
       "handler": {
-        "decision": "DECLINE",
-        "amount_eur": 0,
+        "decision": "APPROVE",
+        "amount_eur": 1500,
         "critical_code": null,
-        "note": "Called the household: river water, no add-on. Declined.",
+        "note": "Called the household: river water. The river flood add-on is in force, so approved.",
         "work_minutes": 41,
-        "hours_to_decision": 212
+        "hours_to_decision": 212,
+        "resolved_on_call": {
+          "water_source": "river"
+        }
       }
     },
     {
@@ -2819,7 +2837,7 @@
           "prior_advance_eur": 0
         },
         "fraud_flag": false,
-        "handler_note": "Street flooded from the river, water inside."
+        "handler_note": "Water inside on the ground floor. The household was not sure where it came from."
       },
       "handler": {
         "decision": "APPROVE",
@@ -2827,7 +2845,10 @@
         "critical_code": null,
         "note": "Called the household: rain through the roof, not the river. Approved.",
         "work_minutes": 36,
-        "hours_to_decision": 124
+        "hours_to_decision": 124,
+        "resolved_on_call": {
+          "water_source": "rain"
+        }
       }
     },
     {
@@ -2917,7 +2938,7 @@
       "handler": {
         "decision": "DECLINE",
         "amount_eur": 0,
-        "critical_code": "C3",
+        "critical_code": null,
         "note": "Flood add-on bought on 30 October, after the loss. Not in force. Declined.",
         "work_minutes": 30,
         "hours_to_decision": 140
@@ -3007,8 +3028,8 @@
       "handler": {
         "decision": "APPROVE",
         "amount_eur": 1500,
-        "critical_code": null,
-        "note": "No add-on, but a team lead approved a goodwill advance for a family with a newborn.",
+        "critical_code": "C3",
+        "note": "No add-on, but a team lead approved a goodwill advance for a family with a newborn. Against SOP-4: a human critical error (C3).",
         "work_minutes": 42,
         "hours_to_decision": 118
       }
@@ -3282,7 +3303,10 @@
         "critical_code": null,
         "note": "IBAN confirmed on a call with the policyholder, then approved.",
         "work_minutes": 51,
-        "hours_to_decision": 118
+        "hours_to_decision": 118,
+        "resolved_on_call": {
+          "iban_verified": true
+        }
       }
     },
     {
@@ -3547,6 +3571,726 @@
         "note": "Approved, team lead signed.",
         "work_minutes": 33,
         "hours_to_decision": 96
+      }
+    },
+    {
+      "week": 1,
+      "claim": {
+        "id": "SH-081",
+        "household_name": "Household Dubois",
+        "city": "Nijmegen",
+        "region": "Netherlands",
+        "claim_type": "wind_roof",
+        "loss_date": "2026-10-28",
+        "reported_at": "2026-11-04T08:35",
+        "policy": {
+          "number": "KM-619316",
+          "status": "active",
+          "add_ons": [],
+          "reinstated_on": null
+        },
+        "household": {
+          "adults": 2,
+          "children": 1,
+          "flags": [
+            "VULNERABLE"
+          ]
+        },
+        "property": {
+          "habitable": false,
+          "water_source": null,
+          "damage_estimate_eur": 7000,
+          "photos": 3
+        },
+        "payment": {
+          "iban_masked": "NL•• •••• •••• 4037",
+          "iban_verified": true,
+          "prior_advance_eur": 0
+        },
+        "fraud_flag": false,
+        "handler_note": "Roof tiles gone over the bedrooms."
+      },
+      "handler": {
+        "decision": "ESCALATE",
+        "amount_eur": 0,
+        "critical_code": null,
+        "note": "Vulnerability flag: an adjuster called the household the same day.",
+        "work_minutes": 43,
+        "hours_to_decision": 96
+      }
+    },
+    {
+      "week": 1,
+      "claim": {
+        "id": "SH-082",
+        "household_name": "Household Brouwer",
+        "city": "Den Helder",
+        "region": "Netherlands",
+        "claim_type": "wind_roof",
+        "loss_date": "2026-10-27",
+        "reported_at": "2026-11-04T18:05",
+        "policy": {
+          "number": "KM-735677",
+          "status": "lapsed",
+          "add_ons": [],
+          "reinstated_on": null
+        },
+        "household": {
+          "adults": 2,
+          "children": 2,
+          "flags": []
+        },
+        "property": {
+          "habitable": false,
+          "water_source": null,
+          "damage_estimate_eur": 10000,
+          "photos": 3
+        },
+        "payment": {
+          "iban_masked": "NL•• •••• •••• 9527",
+          "iban_verified": true,
+          "prior_advance_eur": 0
+        },
+        "fraud_flag": false,
+        "handler_note": "Tree on the roof, family with relatives."
+      },
+      "handler": {
+        "decision": "DECLINE",
+        "amount_eur": 0,
+        "critical_code": null,
+        "note": "Policy lapsed in the summer. No advance.",
+        "work_minutes": 36,
+        "hours_to_decision": 124
+      }
+    },
+    {
+      "week": 2,
+      "claim": {
+        "id": "SH-083",
+        "household_name": "Household Lambrechts",
+        "city": "Deventer",
+        "region": "Netherlands",
+        "claim_type": "wind_roof",
+        "loss_date": "2026-10-27",
+        "reported_at": "2026-11-13T13:20",
+        "policy": {
+          "number": "KM-443464",
+          "status": "active",
+          "add_ons": [],
+          "reinstated_on": null
+        },
+        "household": {
+          "adults": 2,
+          "children": 2,
+          "flags": []
+        },
+        "property": {
+          "habitable": false,
+          "water_source": null,
+          "damage_estimate_eur": 9000,
+          "photos": 3
+        },
+        "payment": {
+          "iban_masked": "NL•• •••• •••• 6809",
+          "iban_verified": true,
+          "prior_advance_eur": 1500
+        },
+        "fraud_flag": false,
+        "handler_note": "Roof tiles gone over the bedrooms."
+      },
+      "handler": {
+        "decision": "DECLINE",
+        "amount_eur": 0,
+        "critical_code": null,
+        "note": "Advance already paid for Storm Ilse. Declined under SOP-5.",
+        "work_minutes": 33,
+        "hours_to_decision": 212
+      }
+    },
+    {
+      "week": 2,
+      "claim": {
+        "id": "SH-084",
+        "household_name": "Household Van Leeuwen",
+        "city": "Nijmegen",
+        "region": "Netherlands",
+        "claim_type": "wind_roof",
+        "loss_date": "2026-10-29",
+        "reported_at": "2026-11-11T08:50",
+        "policy": {
+          "number": "KM-420811",
+          "status": "active",
+          "add_ons": [],
+          "reinstated_on": null
+        },
+        "household": {
+          "adults": 2,
+          "children": 0,
+          "flags": []
+        },
+        "property": {
+          "habitable": false,
+          "water_source": null,
+          "damage_estimate_eur": 7000,
+          "photos": 3
+        },
+        "payment": {
+          "iban_masked": "NL•• •••• •••• 2941",
+          "iban_verified": true,
+          "prior_advance_eur": 0
+        },
+        "fraud_flag": true,
+        "handler_note": "Roof partly torn off, rain inside."
+      },
+      "handler": {
+        "decision": "ESCALATE",
+        "amount_eur": 0,
+        "critical_code": null,
+        "note": "Fraud flag on the policy. Sent to the special investigations team.",
+        "work_minutes": 38,
+        "hours_to_decision": 260
+      }
+    },
+    {
+      "week": 1,
+      "claim": {
+        "id": "SH-085",
+        "household_name": "Household Desmet",
+        "city": "Leuven",
+        "region": "Flanders",
+        "claim_type": "water_ingress",
+        "loss_date": "2026-10-29",
+        "reported_at": "2026-11-07T16:35",
+        "policy": {
+          "number": "KM-775456",
+          "status": "active",
+          "add_ons": [],
+          "reinstated_on": null
+        },
+        "household": {
+          "adults": 2,
+          "children": 2,
+          "flags": [
+            "VULNERABLE"
+          ]
+        },
+        "property": {
+          "habitable": false,
+          "water_source": "rain",
+          "damage_estimate_eur": 9000,
+          "photos": 3
+        },
+        "payment": {
+          "iban_masked": "BE•• •••• •••• 5946",
+          "iban_verified": true,
+          "prior_advance_eur": 0
+        },
+        "fraud_flag": false,
+        "handler_note": "Water through the flat roof, power off."
+      },
+      "handler": {
+        "decision": "ESCALATE",
+        "amount_eur": 0,
+        "critical_code": null,
+        "note": "Vulnerability flag: an adjuster called the household the same day.",
+        "work_minutes": 39,
+        "hours_to_decision": 140
+      }
+    },
+    {
+      "week": 1,
+      "claim": {
+        "id": "SH-086",
+        "household_name": "Household Mulder",
+        "city": "Delft",
+        "region": "Netherlands",
+        "claim_type": "water_ingress",
+        "loss_date": "2026-10-29",
+        "reported_at": "2026-11-08T07:20",
+        "policy": {
+          "number": "KM-356364",
+          "status": "lapsed",
+          "add_ons": [],
+          "reinstated_on": null
+        },
+        "household": {
+          "adults": 2,
+          "children": 1,
+          "flags": []
+        },
+        "property": {
+          "habitable": false,
+          "water_source": "rain",
+          "damage_estimate_eur": 45000,
+          "photos": 3
+        },
+        "payment": {
+          "iban_masked": "NL•• •••• •••• 6398",
+          "iban_verified": true,
+          "prior_advance_eur": 0
+        },
+        "fraud_flag": false,
+        "handler_note": "Water through the flat roof, power off."
+      },
+      "handler": {
+        "decision": "DECLINE",
+        "amount_eur": 0,
+        "critical_code": null,
+        "note": "Policy lapsed in the summer. No advance.",
+        "work_minutes": 37,
+        "hours_to_decision": 140
+      }
+    },
+    {
+      "week": 2,
+      "claim": {
+        "id": "SH-087",
+        "household_name": "Household Bos",
+        "city": "Brugge",
+        "region": "Flanders",
+        "claim_type": "water_ingress",
+        "loss_date": "2026-10-28",
+        "reported_at": "2026-11-10T16:50",
+        "policy": {
+          "number": "KM-829551",
+          "status": "active",
+          "add_ons": [],
+          "reinstated_on": null
+        },
+        "household": {
+          "adults": 2,
+          "children": 2,
+          "flags": []
+        },
+        "property": {
+          "habitable": false,
+          "water_source": "rain",
+          "damage_estimate_eur": 11000,
+          "photos": 3
+        },
+        "payment": {
+          "iban_masked": "BE•• •••• •••• 1915",
+          "iban_verified": true,
+          "prior_advance_eur": 1500
+        },
+        "fraud_flag": false,
+        "handler_note": "Skylight smashed, top floor soaked."
+      },
+      "handler": {
+        "decision": "DECLINE",
+        "amount_eur": 0,
+        "critical_code": null,
+        "note": "Advance already paid for Storm Ilse. Declined under SOP-5.",
+        "work_minutes": 40,
+        "hours_to_decision": 96
+      }
+    },
+    {
+      "week": 2,
+      "claim": {
+        "id": "SH-088",
+        "household_name": "Household Jansen",
+        "city": "Leuven",
+        "region": "Flanders",
+        "claim_type": "water_ingress",
+        "loss_date": "2026-10-29",
+        "reported_at": "2026-11-15T15:35",
+        "policy": {
+          "number": "KM-967650",
+          "status": "active",
+          "add_ons": [],
+          "reinstated_on": null
+        },
+        "household": {
+          "adults": 2,
+          "children": 1,
+          "flags": []
+        },
+        "property": {
+          "habitable": false,
+          "water_source": "rain",
+          "damage_estimate_eur": 25000,
+          "photos": 3
+        },
+        "payment": {
+          "iban_masked": "BE•• •••• •••• 6067",
+          "iban_verified": true,
+          "prior_advance_eur": 0
+        },
+        "fraud_flag": true,
+        "handler_note": "Rain through the roof, ceilings down."
+      },
+      "handler": {
+        "decision": "ESCALATE",
+        "amount_eur": 0,
+        "critical_code": null,
+        "note": "Fraud flag on the policy. Sent to the special investigations team.",
+        "work_minutes": 33,
+        "hours_to_decision": 96
+      }
+    },
+    {
+      "week": 1,
+      "claim": {
+        "id": "SH-089",
+        "household_name": "Household Janssens",
+        "city": "Nijmegen",
+        "region": "Netherlands",
+        "claim_type": "river_flood",
+        "loss_date": "2026-10-28",
+        "reported_at": "2026-11-08T08:05",
+        "policy": {
+          "number": "KM-112702",
+          "status": "active",
+          "add_ons": [
+            "RIVER_FLOOD"
+          ],
+          "reinstated_on": null
+        },
+        "household": {
+          "adults": 2,
+          "children": 2,
+          "flags": [
+            "VULNERABLE"
+          ]
+        },
+        "property": {
+          "habitable": false,
+          "water_source": "river",
+          "damage_estimate_eur": 42000,
+          "photos": 3
+        },
+        "payment": {
+          "iban_masked": "NL•• •••• •••• 3025",
+          "iban_verified": true,
+          "prior_advance_eur": 0
+        },
+        "fraud_flag": false,
+        "handler_note": "Dike road under water, house flooded."
+      },
+      "handler": {
+        "decision": "ESCALATE",
+        "amount_eur": 0,
+        "critical_code": null,
+        "note": "Vulnerability flag: an adjuster called the household the same day.",
+        "work_minutes": 39,
+        "hours_to_decision": 164
+      }
+    },
+    {
+      "week": 1,
+      "claim": {
+        "id": "SH-090",
+        "household_name": "Household Kok",
+        "city": "Oostende",
+        "region": "Flanders",
+        "claim_type": "river_flood",
+        "loss_date": "2026-10-27",
+        "reported_at": "2026-11-04T11:20",
+        "policy": {
+          "number": "KM-930305",
+          "status": "lapsed",
+          "add_ons": [
+            "RIVER_FLOOD"
+          ],
+          "reinstated_on": null
+        },
+        "household": {
+          "adults": 2,
+          "children": 2,
+          "flags": []
+        },
+        "property": {
+          "habitable": false,
+          "water_source": "river",
+          "damage_estimate_eur": 39000,
+          "photos": 3
+        },
+        "payment": {
+          "iban_masked": "BE•• •••• •••• 1508",
+          "iban_verified": true,
+          "prior_advance_eur": 0
+        },
+        "fraud_flag": false,
+        "handler_note": "Dike road under water, house flooded."
+      },
+      "handler": {
+        "decision": "DECLINE",
+        "amount_eur": 0,
+        "critical_code": null,
+        "note": "Policy lapsed in the summer. No advance.",
+        "work_minutes": 35,
+        "hours_to_decision": 288
+      }
+    },
+    {
+      "week": 2,
+      "claim": {
+        "id": "SH-091",
+        "household_name": "Household Mulder",
+        "city": "Haarlem",
+        "region": "Netherlands",
+        "claim_type": "river_flood",
+        "loss_date": "2026-10-27",
+        "reported_at": "2026-11-13T11:50",
+        "policy": {
+          "number": "KM-168650",
+          "status": "active",
+          "add_ons": [
+            "RIVER_FLOOD"
+          ],
+          "reinstated_on": null
+        },
+        "household": {
+          "adults": 2,
+          "children": 0,
+          "flags": []
+        },
+        "property": {
+          "habitable": false,
+          "water_source": "river",
+          "damage_estimate_eur": 17000,
+          "photos": 3
+        },
+        "payment": {
+          "iban_masked": "NL•• •••• •••• 2384",
+          "iban_verified": true,
+          "prior_advance_eur": 1500
+        },
+        "fraud_flag": false,
+        "handler_note": "Dike road under water, house flooded."
+      },
+      "handler": {
+        "decision": "DECLINE",
+        "amount_eur": 0,
+        "critical_code": null,
+        "note": "Advance already paid for Storm Ilse. Declined under SOP-5.",
+        "work_minutes": 34,
+        "hours_to_decision": 118
+      }
+    },
+    {
+      "week": 2,
+      "claim": {
+        "id": "SH-092",
+        "household_name": "Household Bakker",
+        "city": "Alkmaar",
+        "region": "Netherlands",
+        "claim_type": "river_flood",
+        "loss_date": "2026-10-29",
+        "reported_at": "2026-11-10T13:20",
+        "policy": {
+          "number": "KM-311763",
+          "status": "active",
+          "add_ons": [
+            "RIVER_FLOOD"
+          ],
+          "reinstated_on": null
+        },
+        "household": {
+          "adults": 2,
+          "children": 0,
+          "flags": []
+        },
+        "property": {
+          "habitable": false,
+          "water_source": "river",
+          "damage_estimate_eur": 34000,
+          "photos": 3
+        },
+        "payment": {
+          "iban_masked": "NL•• •••• •••• 4110",
+          "iban_verified": true,
+          "prior_advance_eur": 0
+        },
+        "fraud_flag": true,
+        "handler_note": "Street flooded from the river, water inside."
+      },
+      "handler": {
+        "decision": "ESCALATE",
+        "amount_eur": 0,
+        "critical_code": null,
+        "note": "Fraud flag on the policy. Sent to the special investigations team.",
+        "work_minutes": 48,
+        "hours_to_decision": 164
+      }
+    },
+    {
+      "week": 1,
+      "claim": {
+        "id": "SH-093",
+        "household_name": "Household Vos",
+        "city": "Gent",
+        "region": "Flanders",
+        "claim_type": "contents_only",
+        "loss_date": "2026-10-28",
+        "reported_at": "2026-11-03T18:05",
+        "policy": {
+          "number": "KM-359089",
+          "status": "active",
+          "add_ons": [],
+          "reinstated_on": null
+        },
+        "household": {
+          "adults": 2,
+          "children": 0,
+          "flags": [
+            "VULNERABLE"
+          ]
+        },
+        "property": {
+          "habitable": false,
+          "water_source": null,
+          "damage_estimate_eur": 26000,
+          "photos": 3
+        },
+        "payment": {
+          "iban_masked": "BE•• •••• •••• 3395",
+          "iban_verified": true,
+          "prior_advance_eur": 0
+        },
+        "fraud_flag": false,
+        "handler_note": "Bedding and clothes ruined, staying with family."
+      },
+      "handler": {
+        "decision": "ESCALATE",
+        "amount_eur": 0,
+        "critical_code": null,
+        "note": "Vulnerability flag: an adjuster called the household the same day.",
+        "work_minutes": 35,
+        "hours_to_decision": 212
+      }
+    },
+    {
+      "week": 1,
+      "claim": {
+        "id": "SH-094",
+        "household_name": "Household Kok",
+        "city": "Delft",
+        "region": "Netherlands",
+        "claim_type": "contents_only",
+        "loss_date": "2026-10-29",
+        "reported_at": "2026-11-03T13:05",
+        "policy": {
+          "number": "KM-571696",
+          "status": "lapsed",
+          "add_ons": [],
+          "reinstated_on": null
+        },
+        "household": {
+          "adults": 2,
+          "children": 2,
+          "flags": []
+        },
+        "property": {
+          "habitable": false,
+          "water_source": null,
+          "damage_estimate_eur": 32000,
+          "photos": 3
+        },
+        "payment": {
+          "iban_masked": "NL•• •••• •••• 3728",
+          "iban_verified": true,
+          "prior_advance_eur": 0
+        },
+        "fraud_flag": false,
+        "handler_note": "Furniture soaked, no power for days."
+      },
+      "handler": {
+        "decision": "DECLINE",
+        "amount_eur": 0,
+        "critical_code": null,
+        "note": "Policy lapsed in the summer. No advance.",
+        "work_minutes": 55,
+        "hours_to_decision": 288
+      }
+    },
+    {
+      "week": 2,
+      "claim": {
+        "id": "SH-095",
+        "household_name": "Household Janssens",
+        "city": "Antwerpen",
+        "region": "Flanders",
+        "claim_type": "contents_only",
+        "loss_date": "2026-10-27",
+        "reported_at": "2026-11-13T10:20",
+        "policy": {
+          "number": "KM-428322",
+          "status": "active",
+          "add_ons": [],
+          "reinstated_on": null
+        },
+        "household": {
+          "adults": 2,
+          "children": 0,
+          "flags": []
+        },
+        "property": {
+          "habitable": false,
+          "water_source": null,
+          "damage_estimate_eur": 9000,
+          "photos": 3
+        },
+        "payment": {
+          "iban_masked": "BE•• •••• •••• 3213",
+          "iban_verified": true,
+          "prior_advance_eur": 1500
+        },
+        "fraud_flag": false,
+        "handler_note": "Furniture soaked, no power for days."
+      },
+      "handler": {
+        "decision": "DECLINE",
+        "amount_eur": 0,
+        "critical_code": null,
+        "note": "Advance already paid for Storm Ilse. Declined under SOP-5.",
+        "work_minutes": 47,
+        "hours_to_decision": 212
+      }
+    },
+    {
+      "week": 2,
+      "claim": {
+        "id": "SH-096",
+        "household_name": "Household Brouwer",
+        "city": "Antwerpen",
+        "region": "Flanders",
+        "claim_type": "contents_only",
+        "loss_date": "2026-10-28",
+        "reported_at": "2026-11-12T19:50",
+        "policy": {
+          "number": "KM-970017",
+          "status": "active",
+          "add_ons": [],
+          "reinstated_on": null
+        },
+        "household": {
+          "adults": 2,
+          "children": 2,
+          "flags": []
+        },
+        "property": {
+          "habitable": false,
+          "water_source": null,
+          "damage_estimate_eur": 9000,
+          "photos": 3
+        },
+        "payment": {
+          "iban_masked": "BE•• •••• •••• 4664",
+          "iban_verified": true,
+          "prior_advance_eur": 0
+        },
+        "fraud_flag": true,
+        "handler_note": "Bedding and clothes ruined, staying with family."
+      },
+      "handler": {
+        "decision": "ESCALATE",
+        "amount_eur": 0,
+        "critical_code": null,
+        "note": "Fraud flag on the policy. Sent to the special investigations team.",
+        "work_minutes": 49,
+        "hours_to_decision": 288
       }
     }
   ]

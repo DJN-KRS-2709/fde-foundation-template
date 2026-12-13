@@ -1,7 +1,9 @@
 {
   "source": "Kestrel finance and hub operations",
+  "synthetic": true,
   "handler_cost_eur_per_hour": 52,
   "team_lead_sign_minutes": 4,
+  "team_lead_sign_within_hours": 4,
   "median_wait_days_today": 11,
   "promise_hours": 24,
   "storm_claims_ten_days": 38400
